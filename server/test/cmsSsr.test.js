@@ -1,11 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
-const { existsSync } = require('node:fs');
+const { existsSync, mkdtempSync, rmSync, writeFileSync } = require('node:fs');
+const { tmpdir } = require('node:os');
 const path = require('node:path');
 const fixture = require('../../docs/cms-handoff/2026-11-18/content.json');
 
-test('Node SSR uses CMS revisions, returns language-preserving 301, isolates draft HTML and hides withdrawn pages', {
+test('Node SSR renders the uploaded catalog, returns language-preserving 301, isolates draft HTML and hides withdrawn pages', {
   skip: !existsSync(path.join(__dirname, '../../client/dist/server/entry-server.js')) && 'Run npm run build before the SSR integration test',
 }, async t => {
   const originalFetch = global.fetch;
@@ -23,12 +24,15 @@ test('Node SSR uses CMS revisions, returns language-preserving 301, isolates dra
   }
   const draft = structuredClone(catalog);
   for (const localized of Object.values(draft)) localized.homepage.title = 'CMS_PRIVATE_DRAFT';
+  // Published content is a local file (what the CMS uploads); this process reads it from a temporary copy.
+  const dataDir = mkdtempSync(path.join(tmpdir(), 'vortex-ssr-'));
+  writeFileSync(path.join(dataDir, 'vortex.json'), JSON.stringify(catalog));
+  process.env.VORTEX_DATA_PATH = path.join(dataDir, 'vortex.json');
   let previewAllowed = true;
   let redirectCalls = 0;
   const response = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json', ETag: '"cms-41"', 'X-Content-Revision': '41' } });
   global.fetch = async value => {
     const url = new URL(String(value));
-    if (url.pathname === '/api/content') return response(catalog);
     if (url.pathname === '/api/content/preview') return previewAllowed ? response(draft) : response({ code: 'PREVIEW_FORBIDDEN' }, 403);
     if (url.pathname === '/api/blog/posts/old-slug') return response({ code: 'BLOG_NOT_FOUND' }, 404);
     if (url.pathname === '/api/blog/redirects/old-slug') { redirectCalls++; return response({ data: { from: 'old-slug', to: 'current-slug' } }); }
@@ -43,13 +47,13 @@ test('Node SSR uses CMS revisions, returns language-preserving 301, isolates dra
   await once(server, 'listening');
   t.after(() => {
     server.closeAllConnections(); server.close(); cms.clear(); global.fetch = originalFetch;
+    rmSync(dataDir, { recursive: true, force: true });
     if (previousCms === undefined) delete process.env.CMS_API_BASE_URL; else process.env.CMS_API_BASE_URL = previousCms;
     if (previousBlog === undefined) delete process.env.BLOG_API_BASE_URL; else process.env.BLOG_API_BASE_URL = previousBlog;
   });
   const base = `http://127.0.0.1:${server.address().port}`;
   const published = await originalFetch(`${base}/?lang=pl`);
   assert.equal(published.status, 200);
-  assert.equal(published.headers.get('x-content-revision'), '41');
   assert.match(await published.text(), /CMS_PUBLISHED_FIXTURE/);
 
   const redirect = await originalFetch(`${base}/blog/old-slug?lang=pl`, { redirect: 'manual' });

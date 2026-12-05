@@ -47,11 +47,10 @@ function apiBaseUrl() {
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) throw new CmsError(503, 'CONTENT_CONFIGURATION_ERROR');
   return url.href.replace(/\/$/, '');
 }
+// CMS_API_BASE_URL is only needed for editor previews: published content is never fetched from the CMS.
 const configured = () => Boolean(process.env.CMS_API_BASE_URL);
 
-function createCmsService({ fetchImpl = (...args) => fetch(...args), now = Date.now, revalidateMs = 15000 } = {}) {
-  const snapshots = new Map();
-  const pending = new Map();
+function createCmsService({ fetchImpl = (...args) => fetch(...args) } = {}) {
   async function request(path, { headers = {}, token } = {}) {
     if (token !== undefined && !TOKEN.test(token)) throw new CmsError(403, 'PREVIEW_FORBIDDEN');
     const url = new URL(`${apiBaseUrl()}/${path}`);
@@ -66,61 +65,14 @@ function createCmsService({ fetchImpl = (...args) => fetch(...args), now = Date.
     if (!/application\/json/i.test(response.headers.get('content-type') || '')) throw new CmsError(503, 'CONTENT_INVALID_RESPONSE');
     try { return await response.json(); } catch { throw new CmsError(503, 'CONTENT_INVALID_RESPONSE'); }
   }
+  // Published content is the local vortex.json, which the CMS replaces through POST /api/content/upload.
   async function snapshot({ previewToken } = {}) {
     if (previewToken !== undefined) {
       const content = await sanitizeContent(validateCatalog(await jsonResponse(await request('content/preview', { token: previewToken }), true)));
       return { content, preview: true, source: 'cms', stale: false };
     }
-    if (!configured()) return { content: await sanitizeContent(await contentModel.getContent()), source: 'local', preview: false, stale: false };
-    const key = apiBaseUrl();
-    const cached = snapshots.get(key);
-    if (cached && now() - cached.checkedAt < revalidateMs) return cached;
-    if (pending.has(key)) return pending.get(key);
-    const work = (async () => {
-      try {
-        const response = await request('content', { headers: cached ? { 'If-None-Match': cached.etag } : {} });
-        if (response.status === 304) {
-          if (!cached || response.headers.get('etag') !== cached.etag || response.headers.get('x-content-revision') !== String(cached.revision)) throw new CmsError(503, 'CONTENT_INVALID_RESPONSE');
-          const result = { ...cached, checkedAt: now(), stale: false };
-          snapshots.set(key, result);
-          return result;
-        }
-        const body = await jsonResponse(response);
-        const revision = response.headers.get('x-content-revision');
-        const etag = response.headers.get('etag');
-        if (!/^\d+$/.test(revision || '') || !Number.isSafeInteger(Number(revision)) || etag !== `"cms-${revision}"`
-          || (cached && Number(revision) < cached.revision)) throw new CmsError(503, 'CONTENT_INVALID_RESPONSE');
-        const content = await sanitizeContent(validateCatalog(body));
-        const result = { content, etag, revision: Number(revision), checkedAt: now(), stale: false, preview: false, source: 'cms' };
-        snapshots.set(key, result);
-        return result;
-      } catch (error) {
-        // A configured CMS never silently falls back to the build's local JSON.
-        // Only an already validated published revision may survive an outage.
-        if (cached) {
-          const result = { ...cached, checkedAt: now(), stale: true };
-          snapshots.set(key, result);
-          return result;
-        }
-        throw error;
-      } finally { pending.delete(key); }
-    })();
-    pending.set(key, work);
-    return work;
+    return { content: await sanitizeContent(await contentModel.getContent()), source: 'local', preview: false, stale: false };
   }
-  async function media() {
-    if (!configured()) return { data: {} };
-    const result = await jsonResponse(await request('content/media'));
-    if (!object(result?.data)) throw new CmsError(503, 'CONTENT_INVALID_RESPONSE');
-    const validUrl = value => typeof value === 'string' && /^(?:https:\/\/[^/]+\/|\/imgs\/)/.test(value) && !/^\/\//.test(value);
-    for (const [url, entry] of Object.entries(result.data)) {
-      if (!validUrl(url) || !object(entry) || typeof entry.mime !== 'string' || !Number.isSafeInteger(entry.size) || entry.size < 0
-        || !object(entry.alt) || !LANGUAGES.every(language => typeof entry.alt[language] === 'string')
-        || !Array.isArray(entry.variants) || (entry.mime.startsWith('image/') && (!Number.isFinite(entry.width) || entry.width <= 0 || !Number.isFinite(entry.height) || entry.height <= 0))
-        || !entry.variants.every(variant => object(variant) && ['original', 'webp', 'thumb'].includes(variant.role) && validUrl(variant.url))) throw new CmsError(503, 'CONTENT_INVALID_RESPONSE');
-    }
-    return result;
-  }
-  return { snapshot, media, request, jsonResponse, clear: () => { snapshots.clear(); pending.clear(); } };
+  return { snapshot, request, jsonResponse, clear: () => {} };
 }
 module.exports = { ...createCmsService(), createCmsService, configured, apiBaseUrl, CmsError, TOKEN, validateCatalog, safeTarget };

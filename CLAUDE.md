@@ -11,8 +11,12 @@ Express 5 on the server, rendered server-side (SSR). Five languages: ua (default
 - `server/` — Express app, MVC: route → controller → service → model.
   - `src/app.js` builds the app (API, sitemap/robots, canonical redirects, static files, SSR).
     It does **not** listen; `src/server.js` calls `app.listen()` for local/VPS runs.
-  - `src/services/cmsService.js` — content comes from the CMS API when `CMS_API_BASE_URL` is set,
-    otherwise from the local file `server/data/vortex.json`.
+  - Published content is always the local file `server/data/vortex.json` (`cmsService.snapshot()`);
+    the site never fetches it from the CMS. The CMS pushes the whole catalog to
+    `POST /api/content/upload` (Bearer `CMS_UPLOAD_SECRET`, `contentUploadService.js`), which keeps a
+    copy as `server/data/vortex-DD-MM-YYYY-<ms>.json` (git-ignored) and replaces `vortex.json`.
+    Contract for the CMS developer: `docs/cms-api/content-upload.md`. `CMS_API_BASE_URL` is now
+    only used for editor previews (`?cms_preview=`).
   - Site form (`POST /api/trial-request`) → reCAPTCHA → Telegram + Director (`directorService.js`).
 - `api/index.js` — Vercel serverless entry; just re-exports `server/src/app`.
 - `shared/` — `site.json` (origin, language codes, static paths) used by client and server.
@@ -40,7 +44,8 @@ them without being asked.
 
 Server env lives in `server/.env` (see `server/.env.example`): `TELEGRAM_BOT_TOKEN`,
 `RECAPTCHA_SECRET_KEY`, `RECAPTCHA_ALLOWED_HOSTNAMES`, `CLIENT_ORIGINS`, `TRUST_PROXY`,
-`CMS_API_BASE_URL`, `BLOG_API_BASE_URL`, `DIRECTOR_SITE_API`, `DIRECTOR_FORM_SECRET`, `BLOG_DEMO_MODE`.
+`CMS_UPLOAD_SECRET`, `VORTEX_DATA_PATH` (optional), `CMS_API_BASE_URL`, `BLOG_API_BASE_URL`,
+`DIRECTOR_SITE_API`, `DIRECTOR_FORM_SECRET`, `BLOG_DEMO_MODE`.
 Client build-time env lives in `client/.env`: `VITE_API_BASE_URL`, `VITE_RECAPTCHA_SITE_KEY`,
 `VITE_BLOG_DEMO_MODE`. `VITE_*` values are baked into the bundle — never put secrets there.
 Never commit `.env` files or print secret values.
@@ -55,10 +60,10 @@ Never commit `.env` files or print secret values.
   (SSR bundle, HTML template, Vite manifest, locales, `server/data/vortex.json`, `shared/`).
   Globs like `client/dist/**` skip dot-directories, so `.vite/` is listed explicitly.
   If a page returns 503 on Vercel, check the function logs for `Page rendering failed`:
-  ENOENT = a file missing from `includeFiles`; `CONTENT_UNAVAILABLE` = the CMS at `CMS_API_BASE_URL`
-  is unreachable. A configured CMS never falls back to `vortex.json` (by design), so while the CMS
-  is not live leave `CMS_API_BASE_URL` unset. As of 2026-11-23 both CMS hosts were not ready
-  (HTTPS certificates issued for other domains, HTTP returns Apache 404 / an app error).
+  ENOENT = a file missing from `includeFiles`.
+- The CMS content upload cannot work on Vercel: the function's filesystem is read-only, so
+  `POST /api/content/upload` answers 503 `CONTENT_STORAGE_READ_ONLY` there. It needs a server with
+  a writable `server/data/` (VPS), or a different storage for `vortex.json`.
 - The SSR bundle is imported with a literal path in `app.js` so Vercel's file tracer bundles it.
   `client/vite.config.ts` bundles React and react-router into it (`ssr.noExternal`): Vercel's
   tracer ships react-router's `index.mjs` but its runtime (no require(esm)) loads `index.js`.

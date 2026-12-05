@@ -27,41 +27,13 @@ async function start(t, app) {
   return `http://127.0.0.1:${server.address().port}`;
 }
 
-test('CMS publishes one validated five-language revision, preserves 304 and serves last good data during outages', async t => {
+test('published content is the local vortex.json even with a configured CMS, which is never fetched', async t => {
   withCms(t);
-  let time = 0;
-  const calls = [];
-  let mode = 'published';
-  const service = cms.createCmsService({ now: () => time, fetchImpl: async (_url, options) => {
-    calls.push(options.headers);
-    if (mode === '304') return new Response(null, { status: 304, headers: { ETag: '"cms-7"', 'X-Content-Revision': '7' } });
-    if (mode === 'outage') return json({ code: 'CONTENT_UNAVAILABLE' }, 7, 503);
-    if (mode === 'invalid') return json({ ua: local.ua });
-    return json(local);
-  } });
-  const first = await service.snapshot();
-  assert.equal(first.revision, 7);
-  assert.deepEqual(Object.keys(first.content).sort(), ['cz', 'en', 'pl', 'sk', 'ua']);
-  await service.snapshot();
-  assert.equal(calls.length, 1);
-  mode = '304'; time = 16000;
-  const unchanged = await service.snapshot();
-  assert.equal(unchanged.content, first.content);
-  assert.equal(calls[1]['If-None-Match'], '"cms-7"');
-  mode = 'outage'; time = 32000;
-  const stale = await service.snapshot();
-  assert.equal(stale.content, first.content);
-  assert.equal(stale.stale, true);
-  mode = 'invalid'; time = 48000;
-  assert.equal((await service.snapshot()).content, first.content);
-});
-
-test('cold CMS failure, HTML and incomplete translations cannot silently fall back to local content', async t => {
-  withCms(t);
-  for (const response of [new Response('<h1>Apache 404</h1>', { status: 404 }), json({ ua: local.ua }), json({ code: 'CONTENT_UNAVAILABLE' }, 1, 503)]) {
-    const service = cms.createCmsService({ fetchImpl: async () => response });
-    await assert.rejects(service.snapshot(), error => error.status === 503);
-  }
+  const service = cms.createCmsService({ fetchImpl: async () => { throw new Error('published content must not be fetched'); } });
+  const snapshot = await service.snapshot();
+  assert.equal(snapshot.source, 'local');
+  assert.equal(snapshot.content.ua.homepage.title, local.ua.homepage.title);
+  assert.deepEqual(Object.keys(snapshot.content).sort(), ['cz', 'en', 'pl', 'sk', 'ua']);
 });
 
 test('published and preview requests are isolated and invalid preview never becomes published content', async t => {
@@ -127,21 +99,16 @@ test('preview session expires after 15 minutes and malformed or duplicate tokens
   await expired.text();
 });
 
-test('public content GET/HEAD/304 preserve revision headers and every write is rejected', async t => {
-  withCms(t, async () => json(local));
+test('public content GET/HEAD serve the local catalog and writes to /api/content are rejected', async t => {
+  withCms(t);
   const app = express(); app.disable('etag'); app.use('/api', contentRoutes);
   const base = await start(t, app);
   const initial = await fetchNative(`${base}/api/content`);
-  assert.equal(initial.headers.get('etag'), '"cms-7"');
-  assert.equal(initial.headers.get('x-content-revision'), '7');
-  await initial.text();
-  const cached = await fetchNative(`${base}/api/content`, { headers: { 'If-None-Match': '"cms-7"' } });
-  assert.equal(cached.status, 304);
-  assert.equal(await cached.text(), '');
-  assert.equal(cached.headers.get('x-content-revision'), '7');
+  assert.equal(initial.status, 200);
+  assert.equal(initial.headers.get('cache-control'), 'no-cache');
+  assert.equal((await initial.json()).ua.homepage.title, local.ua.homepage.title);
   const head = await fetchNative(`${base}/api/content`, { method: 'HEAD' });
   assert.equal(head.status, 200);
-  assert.equal(head.headers.get('etag'), '"cms-7"');
   assert.equal(await head.text(), '');
   const write = await fetchNative(`${base}/api/content`, { method: 'POST' });
   assert.equal(write.status, 405);

@@ -9,3 +9,5 @@ dist-vercel/
 .DS_Store
 # IDE: per-developer deployment server settings
 .idea/webServers.xml
+# copies of every CMS content upload (server/data/vortex-DD-MM-YYYY-<ms>.json)
+server/data/vortex-*.json

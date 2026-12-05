@@ -330,8 +330,8 @@ async function submitTrialRequest(req, res) {
       try {
         snapshot = await cms.snapshot();
       } catch (error) {
-        // Director and the CMS share one API: when it is down the request still reaches
-        // Telegram, with the package price marked as unverified instead of being rejected.
+        // Unreadable content must not lose the request: it still reaches Telegram,
+        // with the package price marked as unverified instead of being rejected.
         if (!error.code?.startsWith('CONTENT_')) throw error;
         console.warn('Website package price unavailable for trial request:', error.code);
       }
@@ -404,7 +404,7 @@ function resolveWebsiteTariff(data, catalog) {
   if (pricing !== undefined) {
     if (pricing.visible === false) return null;
     tariff = pricing.tariffs?.find(item => item.id === data.website_package && item.visible !== false);
-  } else if (!cms.configured()) {
+  } else {
     const legacyPrices = { free: 0, practical: 300, maximum: 500 };
     if (Object.hasOwn(legacyPrices, data.website_package)) tariff = { id: data.website_package, name: data.website_package, price: legacyPrices[data.website_package], currency: 'USD', billing_type: data.website_package === 'free' ? 'free' : 'one_time' };
   }

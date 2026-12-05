@@ -2,7 +2,14 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '..', '.env'), quiet: true });
 
 const PORT = process.env.PORT || 5001;
-const VORTEX_DATA_PATH = path.join(__dirname, '..', '..', 'data', 'vortex.json');
+// The site's content. The CMS replaces it via POST /api/content/upload and keeps a dated copy
+// of every upload next to it. VORTEX_DATA_PATH may point it elsewhere (tests, deployments).
+const VORTEX_DATA_PATH = process.env.VORTEX_DATA_PATH
+  ? path.resolve(process.env.VORTEX_DATA_PATH)
+  : path.join(__dirname, '..', '..', 'data', 'vortex.json');
+// Shared secret the CMS sends as "Authorization: Bearer <secret>" when uploading content.
+// Uploads are refused while it is empty or shorter than 32 characters.
+const CMS_UPLOAD_SECRET = (process.env.CMS_UPLOAD_SECRET || '').trim();
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const RECAPTCHA_SECRET_KEY = process.env.RECAPTCHA_SECRET_KEY || '';
 const RECAPTCHA_ALLOWED_HOSTNAMES = (process.env.RECAPTCHA_ALLOWED_HOSTNAMES || '')
@@ -26,6 +33,7 @@ const TRUST_PROXY = (process.env.TRUST_PROXY || '').trim();
 module.exports = {
   PORT,
   VORTEX_DATA_PATH,
+  CMS_UPLOAD_SECRET,
   TELEGRAM_BOT_TOKEN,
   RECAPTCHA_SECRET_KEY,
   RECAPTCHA_ALLOWED_HOSTNAMES,

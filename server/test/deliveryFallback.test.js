@@ -1,4 +1,4 @@
-// A site request must reach Telegram even when Director (and the CMS on the same API) is down.
+// A site request must reach Telegram even when Director (and the CMS on the same host) is down.
 // node --test runs each file in its own process, so these env values stay local to this file.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -73,14 +73,14 @@ test('Director failure still delivers the request to Telegram with a warning', a
   }
 });
 
-test('website package request reaches Telegram when the CMS and Director are down', async () => {
+test('website package price comes from the local catalog while the CMS and Director are down', async () => {
   telegramMessages.length = 0;
   const result = await post({ ...base, phone: '+380 50 000 00 02', source_page: 'websites', website_package: 'practical' });
   assert.equal(result.status, 200);
   assert.ok(telegramMessages.length > 0);
   for (const message of telegramMessages) {
-    assert.match(message, /Пакет сайту: Практичний/);
-    assert.match(message, /не перевірено: CMS недоступна/);
+    assert.match(message, /Розрахована сума: USD 300/);
+    assert.doesNotMatch(message, /не перевірено/);
     assert.match(message, /Director недоступний/);
   }
 });

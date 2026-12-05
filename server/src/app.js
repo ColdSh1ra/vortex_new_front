@@ -43,7 +43,9 @@ app.use(cors({
   methods: ['GET', 'POST'],
   allowedHeaders: ['Content-Type', 'X-Requested-With'],
 }));
-app.use(express.json({ limit: '12kb', strict: true }));
+const parseSmallJson = express.json({ limit: '12kb', strict: true });
+// The CMS content upload carries the whole catalog: its route authenticates first, then parses the body itself.
+app.use((req, res, next) => (req.path === '/api/content/upload' ? next() : parseSmallJson(req, res, next)));
 // Exchange CMS query tokens before canonical normalization can remove them.
 app.use(cmsPreview);
 
