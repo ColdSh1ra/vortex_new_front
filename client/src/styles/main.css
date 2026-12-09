@@ -1,8 +1,4 @@
 /* HERO PAGE STYLES */
-.logo-spin-animation {
-  animation: logo-spin infinite 120s linear;
-}
-
 .section-container.hero-page{
   height: 100vh;
   position: relative;

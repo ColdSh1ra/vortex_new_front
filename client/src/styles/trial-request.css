@@ -1,6 +1,24 @@
 /* --- TRIAL REQUEST SECTION --- */
-.trial-request-section .logo-spin-animation{
-  animation: trial-request-logo-spin infinite 120s linear;
+.trial-request-logo .vortex-logo-outer,
+.trial-request-logo .vortex-logo-inner{
+  transform-box: view-box;
+  /* Center of the white disk, so both rings turn in place. */
+  transform-origin: 240.42px 237.64px;
+}
+
+.trial-request-logo .vortex-logo-outer{
+  animation: trial-request-logo-spin 140s linear infinite;
+}
+
+.trial-request-logo .vortex-logo-inner{
+  animation: trial-request-logo-spin 140s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trial-request-logo .vortex-logo-outer,
+  .trial-request-logo .vortex-logo-inner{
+    animation: none;
+  }
 }
 
 .app-shell .section-container.trial-request-section{
@@ -47,7 +65,8 @@
   position: absolute;
 }
 
-.trial-request-visual img{
+.trial-request-logo{
+  aspect-ratio: 481 / 477;
   filter: drop-shadow(0 18px 40px rgb(0 0 0 / .25));
   height: auto;
   image-rendering: auto;
@@ -234,7 +253,7 @@
     aspect-ratio: 1 / .72;
   }
 
-  .trial-request-visual img{
+  .trial-request-logo{
     width: min(70%, 470px);
   }
 

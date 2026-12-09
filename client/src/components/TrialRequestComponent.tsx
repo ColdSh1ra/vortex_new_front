@@ -1,6 +1,7 @@
 import StickyHeading from './default/StickyHeading';
 import {formatCmsPrice} from '../utils/cmsContent';
 import ChevronCircle from './default/ChevronCircle';
+import AnimatedVortexLogo from './default/AnimatedVortexLogo';
 import { useLocation } from 'react-router-dom';
 import { useI18n } from '../context/ContentContext';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -160,7 +161,7 @@ function TrialRequestComponent({
           <p className="tecdoc-license-price-terms">{license?.payment_terms ?? t('tecdoc.paymentTerms')}</p>
           <p className="tecdoc-license-price-trial">{license?.trial_terms ?? t('tecdoc.trialTerms')}</p>
         </aside>) : <div className="trial-request-visual" aria-hidden="true">
-          <img className={'logo-spin-animation'} src="/imgs/vortex_logo_large.svg" alt="" loading="lazy" decoding="async" />
+          <AnimatedVortexLogo className="trial-request-logo" />
         </div>}
 
         <div className="trial-request-content">
