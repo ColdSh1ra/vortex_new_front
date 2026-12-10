@@ -27,15 +27,16 @@ export function getWebsiteServiceKey(plan: WebsitePackage, service: WebsiteServi
   return service;
 }
 
-// Add overview.png, example-free.png, example-practical.png, example-maximum.png
-// to client/public/imgs/websites (jpg, jpeg, webp and avif are also supported).
-// Missing images render as white placeholders, without requesting nonexistent files.
-const images = import.meta.glob<string>('/public/imgs/websites/{overview,example-free,example-practical,example-maximum}.{png,jpg,jpeg,webp,avif}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+/**
+ * Client sites shown in the examples slider. Each screenshot is the top of the page,
+ * 1280 × 2000 (the card's 640 / 1000 shape), in client/public/imgs/websites/examples.
+ */
+export const WEBSITE_EXAMPLES = [
+  { id: 'partsdim', name: 'PartsDim', price: 500 },
+  { id: 'trueparts', name: 'TrueParts', price: 500 },
+  { id: 'interauto', name: 'Interauto', price: 500 },
+  { id: 'optionauto', name: 'OptionAuto', price: 500 },
+] as const;
 
-export function getWebsiteImage(name: string) {
-  return Object.entries(images).find(([path]) => path.replace(/\.[^.]+$/, '').endsWith(`/${name}`))?.[1];
-}
+export const websiteExampleImage = (id: string) => `/imgs/websites/examples/${id}.webp`;
+

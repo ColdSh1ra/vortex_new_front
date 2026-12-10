@@ -4,6 +4,7 @@
   "websites.plansDescription": "Porównaj plany i dostępne funkcje, aby wybrać najlepszą opcję dla swojej firmy.",
   "websites.freeTemplate": "Bezpłatny szablon",
   "websites.paidTemplate": "Płatny szablon",
+  "websites.examplePrice": "Koszt takiej strony: {price}",
   "websites.preview": "Podgląd strony: {name}",
   "websites.plan.free": "Bezpłatny",
   "websites.plan.practical": "Praktyczny",

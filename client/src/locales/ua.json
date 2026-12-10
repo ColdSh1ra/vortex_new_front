@@ -4,6 +4,7 @@
   "websites.plansDescription": "Порівняйте тарифи з вбудованим функціоналом та оберіть для себе найбільш підходящий варіант.",
   "websites.freeTemplate": "Безкоштовний шаблон",
   "websites.paidTemplate": "Платний шаблон",
+  "websites.examplePrice": "Вартість такого сайту: {price}",
   "websites.preview": "Приклад веб-сайту: {name}",
   "websites.plan.free": "Безкоштовний",
   "websites.plan.practical": "Практичний",

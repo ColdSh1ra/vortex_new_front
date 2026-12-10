@@ -5,21 +5,13 @@ import Link from '../components/default/LocalizedLink';
 import TrialRequestComponent from '../components/TrialRequestComponent';
 import { useI18n } from '../context/ContentContext';
 import {
-  getWebsiteImage, getWebsiteServiceKey, isWebsiteServiceIncluded,
-  WEBSITE_PLANS, WEBSITE_SERVICES,
+  getWebsiteServiceKey, isWebsiteServiceIncluded,
+  WEBSITE_EXAMPLES, WEBSITE_PLANS, WEBSITE_SERVICES, websiteExampleImage,
 } from '../data/websitePlans';
 import type { WebsitePackage } from '../data/websitePlans';
 import SliderControls from '../components/default/SliderControls';
 import { useScrollGallery } from '../utils/useScrollGallery';
-
-function WebsitePreview({ name, label, className = '' }: { name: string; label: string; className?: string }) {
-  const image = getWebsiteImage(name);
-  return (
-    <div className={`websites-preview ${className}`} role={image ? undefined : 'img'} aria-label={image ? undefined : label}>
-      {image && <img src={image} alt={label} loading="lazy" />}
-    </div>
-  );
-}
+import { imageSize } from '../utils/imageSize';
 
 function LegacyWebsiteDevelopmentPage() {
   const { content, t } = useI18n();
@@ -52,7 +44,14 @@ function LegacyWebsiteDevelopmentPage() {
 
           <div className="websites-overview-grid">
             <div className="websites-overview-preview websites-panel">
-              <WebsitePreview name="overview" label={t('website.alt')} />
+              {/* The same picture as the home page's website development block. */}
+              {overview.website_image_src && <img
+                className="websites-overview-image"
+                src={overview.website_image_src}
+                {...imageSize(overview.website_image_src)}
+                alt={overview.website_image_alt ?? t('website.alt')}
+                decoding="async"
+              />}
             </div>
             <div className="websites-overview-details">
               <div className="websites-description websites-panel">
@@ -90,12 +89,15 @@ function LegacyWebsiteDevelopmentPage() {
             />
           </header>
           <div className="websites-gallery" id="websites-gallery" ref={gallery.ref} onScroll={gallery.onScroll}>
-            {WEBSITE_PLANS.map((plan) => (
-              <article className="websites-example" key={plan.id}>
-                <WebsitePreview name={`example-${plan.id}`} label={t('websites.preview', { name: t(`websites.plan.${plan.id}`) })} />
-                <span className={`websites-template-badge${plan.id === 'free' ? ' is-free' : ''}`}>
-                  {t(plan.id === 'free' ? 'websites.freeTemplate' : 'websites.paidTemplate')}
-                </span>
+            {WEBSITE_EXAMPLES.map((example) => (
+              <article className="websites-example" key={example.id}>
+                <div className="websites-preview">
+                  <img src={websiteExampleImage(example.id)} alt={t('websites.preview', { name: example.name })} width="1280" height="2000" loading="lazy" decoding="async" />
+                </div>
+                <div className="websites-example-badges">
+                  <span className="websites-template-badge">{t('websites.paidTemplate')}</span>
+                  <span className="websites-price-badge">{t('websites.examplePrice', { price: `$${example.price}` })}</span>
+                </div>
               </article>
             ))}
           </div>

@@ -83,7 +83,8 @@
 
 .websites-preview { background: #fff; border-radius: 20px; overflow: hidden; }
 .websites-preview img { display: block; height: 100%; width: 100%; object-fit: contain; }
-.websites-overview-details { min-width: 0; }
+.websites-overview-details { gap: 8px; min-width: 0; }
+.websites-overview-image { border-radius: 20px; display: block; height: auto; max-height: 100%; max-width: 100%; }
 .websites-description { display: flex; flex-direction: column; gap: 12px; }
 .websites-description p { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0; }
 .websites-benefits { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; }
@@ -114,6 +115,11 @@
 .websites-example .websites-preview { aspect-ratio: 640 / 1000; width: 100%; }
 .websites-template-badge { background: var(--blue-color-5); border-radius: 8px; color: var(--orange-bg-color); font-size: 16px; font-weight: 700; line-height: 1.3; padding: 10px; position: absolute; right: 12px; top: 12px; }
 .websites-template-badge.is-free { background: var(--orange-bg-color); color: var(--grey-dark-text); }
+/* Screenshots are full pages: show their top, where the site's header and first screen are. */
+.websites-example .websites-preview img { object-fit: cover; object-position: top; }
+.websites-example-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; left: 12px; position: absolute; right: 12px; top: 12px; }
+.websites-example-badges .websites-template-badge { position: static; }
+.websites-price-badge { background: var(--orange-bg-color); border-radius: 8px; color: var(--grey-dark-text); font-size: 16px; font-weight: 700; line-height: 1.3; padding: 10px; }
 
 .websites-pricing-intro { background: var(--blue-color-3); border-radius: 20px; padding: 32px; text-align: center; }
 .websites-pricing-intro p { font-size: 20px; font-weight: 700; line-height: 1.3; max-width: 520px; margin: 12px auto 0; }
@@ -154,6 +160,7 @@
 @media (max-width: 900px) {
   .websites-overview-grid { grid-template-columns: minmax(0, 1fr); }
   .websites-overview-preview .websites-preview { max-width: 100%; max-height: 360px; }
+  .websites-overview-image { max-height: 360px; width: auto; }
   .website-plans-grid { grid-template-columns: minmax(0, 1fr); }
   .website-plan { display: flex; flex-direction: column; grid-row: auto; }
   .website-plan-features { display: flex; flex-direction: column; }
@@ -171,7 +178,7 @@
   .websites-transition { height: 140px; }
   .websites-dark-content { padding: 0 var(--mobile-padding) 120px; }
   .websites-example { flex-basis: 88%; }
-  .websites-template-badge { font-size: 14px; }
+  .websites-template-badge, .websites-price-badge { font-size: 14px; }
   .websites-pricing-intro { padding: 28px 20px; }
   .websites-pricing-intro p { font-size: 18px; }
   .websites-examples::before { inset-inline: -20px; }

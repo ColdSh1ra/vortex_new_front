@@ -4,6 +4,7 @@
   "websites.plansDescription": "Compare plans and included features to find the best option for your business.",
   "websites.freeTemplate": "Free template",
   "websites.paidTemplate": "Paid template",
+  "websites.examplePrice": "Price of a site like this: {price}",
   "websites.preview": "Website preview: {name}",
   "websites.plan.free": "Free",
   "websites.plan.practical": "Practical",

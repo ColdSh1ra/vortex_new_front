@@ -4,6 +4,7 @@
   "websites.plansDescription": "Porovnajte plány a zahrnuté funkcie a vyberte si najvhodnejšiu možnosť pre svoje podnikanie.",
   "websites.freeTemplate": "Bezplatná šablóna",
   "websites.paidTemplate": "Platená šablóna",
+  "websites.examplePrice": "Cena takéhoto webu: {price}",
   "websites.preview": "Ukážka webu: {name}",
   "websites.plan.free": "Bezplatný",
   "websites.plan.practical": "Praktický",
