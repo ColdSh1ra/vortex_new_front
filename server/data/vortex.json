@@ -397,7 +397,7 @@
           "full_name": "Крістіна Васильняк",
           "role": "Тех. підтримка",
           "phone": "+38 (097) 866-36-90",
-          "photo_path": "/imgs/contacts/worker-1.svg",
+          "photo_path": "/imgs/contacts/kristina-vasylyniak.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_support",
             "viber": "viber://chat?number=%2B380978663690",
@@ -406,11 +406,22 @@
           }
         },
         {
+          "contact_topic": "Для отримання тестової версії / з питань консультації",
+          "full_name": "Технічна підтримка",
+          "role": "Vortex",
+          "phone": "+38 (050) 888-58-31",
+          "photo_path": "",
+          "messenger_links": {
+            "telegram": "https://t.me/+380508885831",
+            "viber": "viber://chat?number=%2B380508885831"
+          }
+        },
+        {
           "contact_topic": "По питанням інтеграцій / тех. питанням / розробкам",
           "full_name": "Олександр Васильєв",
           "role": "Розробник",
           "phone": "+38 (095) 677-50-02",
-          "photo_path": "/imgs/contacts/worker-2.svg",
+          "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_development",
             "viber": "viber://chat?number=%2B380956775002",
@@ -419,11 +430,19 @@
           }
         },
         {
+          "contact_topic": "По питанням розробки веб-сайтів",
+          "full_name": "Антон Васильєв",
+          "role": "Розробник веб-сайтів",
+          "phone": "+38 (095) 188-03-92",
+          "photo_path": "/imgs/contacts/anton-vasyliev.webp",
+          "messenger_links": {}
+        },
+        {
           "contact_topic": "По питанням співпраці / бізнес пропозицій / тощо",
           "full_name": "Володимир Маркович",
           "role": "Засновник",
           "phone": "+38 (066) 728-23-02",
-          "photo_path": "/imgs/contacts/worker-3.svg",
+          "photo_path": "/imgs/contacts/volodymyr-markovych.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_business",
             "viber": "viber://chat?number=%2B380667282302",
@@ -435,7 +454,7 @@
           "full_name": "Артем Криворутченко",
           "role": "Засновник",
           "phone": "+38 (050) 957-66-74",
-          "photo_path": "/imgs/contacts/worker-4.svg",
+          "photo_path": "/imgs/contacts/artem-kryvorutchenko.webp",
           "messenger_links": {
             "viber": "viber://chat?number=%2B380509576674",
             "email": "mailto:partnership@crm-vortex.com"
@@ -1081,7 +1100,7 @@
           "full_name": "Kristina Vasylyniak",
           "role": "Technická podpora",
           "phone": "+38 (097) 866-36-90",
-          "photo_path": "/imgs/contacts/worker-1.svg",
+          "photo_path": "/imgs/contacts/kristina-vasylyniak.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_support",
             "viber": "viber://chat?number=%2B380978663690",
@@ -1090,11 +1109,22 @@
           }
         },
         {
+          "contact_topic": "Zkušební verze a konzultace",
+          "full_name": "Technická podpora",
+          "role": "Vortex",
+          "phone": "+38 (050) 888-58-31",
+          "photo_path": "",
+          "messenger_links": {
+            "telegram": "https://t.me/+380508885831",
+            "viber": "viber://chat?number=%2B380508885831"
+          }
+        },
+        {
           "contact_topic": "Integrace, technické dotazy a vývoj",
           "full_name": "Oleksandr Vasyliev",
           "role": "Vývojář",
           "phone": "+38 (095) 677-50-02",
-          "photo_path": "/imgs/contacts/worker-2.svg",
+          "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_development",
             "viber": "viber://chat?number=%2B380956775002",
@@ -1103,11 +1133,19 @@
           }
         },
         {
+          "contact_topic": "Vývoj webových stránek",
+          "full_name": "Anton Vasyliev",
+          "role": "Vývojář webových stránek",
+          "phone": "+38 (095) 188-03-92",
+          "photo_path": "/imgs/contacts/anton-vasyliev.webp",
+          "messenger_links": {}
+        },
+        {
           "contact_topic": "Spolupráce a obchodní nabídky",
           "full_name": "Volodymyr Markovych",
           "role": "Zakladatel",
           "phone": "+38 (066) 728-23-02",
-          "photo_path": "/imgs/contacts/worker-3.svg",
+          "photo_path": "/imgs/contacts/volodymyr-markovych.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_business",
             "viber": "viber://chat?number=%2B380667282302",
@@ -1119,7 +1157,7 @@
           "full_name": "Artem Kryvorutchenko",
           "role": "Zakladatel",
           "phone": "+38 (050) 957-66-74",
-          "photo_path": "/imgs/contacts/worker-4.svg",
+          "photo_path": "/imgs/contacts/artem-kryvorutchenko.webp",
           "messenger_links": {
             "viber": "viber://chat?number=%2B380509576674",
             "email": "mailto:partnership@crm-vortex.com"
@@ -1765,7 +1803,7 @@
           "full_name": "Kristina Vasylyniak",
           "role": "Technická podpora",
           "phone": "+38 (097) 866-36-90",
-          "photo_path": "/imgs/contacts/worker-1.svg",
+          "photo_path": "/imgs/contacts/kristina-vasylyniak.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_support",
             "viber": "viber://chat?number=%2B380978663690",
@@ -1774,11 +1812,22 @@
           }
         },
         {
+          "contact_topic": "Skúšobná verzia a konzultácie",
+          "full_name": "Technická podpora",
+          "role": "Vortex",
+          "phone": "+38 (050) 888-58-31",
+          "photo_path": "",
+          "messenger_links": {
+            "telegram": "https://t.me/+380508885831",
+            "viber": "viber://chat?number=%2B380508885831"
+          }
+        },
+        {
           "contact_topic": "Integrácie, technické otázky a vývoj",
           "full_name": "Oleksandr Vasyliev",
           "role": "Vývojár",
           "phone": "+38 (095) 677-50-02",
-          "photo_path": "/imgs/contacts/worker-2.svg",
+          "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_development",
             "viber": "viber://chat?number=%2B380956775002",
@@ -1787,11 +1836,19 @@
           }
         },
         {
+          "contact_topic": "Vývoj webových stránok",
+          "full_name": "Anton Vasyliev",
+          "role": "Vývojár webových stránok",
+          "phone": "+38 (095) 188-03-92",
+          "photo_path": "/imgs/contacts/anton-vasyliev.webp",
+          "messenger_links": {}
+        },
+        {
           "contact_topic": "Spolupráca a obchodné ponuky",
           "full_name": "Volodymyr Markovych",
           "role": "Zakladateľ",
           "phone": "+38 (066) 728-23-02",
-          "photo_path": "/imgs/contacts/worker-3.svg",
+          "photo_path": "/imgs/contacts/volodymyr-markovych.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_business",
             "viber": "viber://chat?number=%2B380667282302",
@@ -1803,7 +1860,7 @@
           "full_name": "Artem Kryvorutchenko",
           "role": "Zakladateľ",
           "phone": "+38 (050) 957-66-74",
-          "photo_path": "/imgs/contacts/worker-4.svg",
+          "photo_path": "/imgs/contacts/artem-kryvorutchenko.webp",
           "messenger_links": {
             "viber": "viber://chat?number=%2B380509576674",
             "email": "mailto:partnership@crm-vortex.com"
@@ -2449,7 +2506,7 @@
           "full_name": "Kristina Vasylyniak",
           "role": "Technical support",
           "phone": "+38 (097) 866-36-90",
-          "photo_path": "/imgs/contacts/worker-1.svg",
+          "photo_path": "/imgs/contacts/kristina-vasylyniak.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_support",
             "viber": "viber://chat?number=%2B380978663690",
@@ -2458,11 +2515,22 @@
           }
         },
         {
+          "contact_topic": "For a trial version or consultation",
+          "full_name": "Technical support",
+          "role": "Vortex",
+          "phone": "+38 (050) 888-58-31",
+          "photo_path": "",
+          "messenger_links": {
+            "telegram": "https://t.me/+380508885831",
+            "viber": "viber://chat?number=%2B380508885831"
+          }
+        },
+        {
           "contact_topic": "Integrations, technical questions and development",
           "full_name": "Oleksandr Vasyliev",
           "role": "Developer",
           "phone": "+38 (095) 677-50-02",
-          "photo_path": "/imgs/contacts/worker-2.svg",
+          "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_development",
             "viber": "viber://chat?number=%2B380956775002",
@@ -2471,11 +2539,19 @@
           }
         },
         {
+          "contact_topic": "Website development",
+          "full_name": "Anton Vasyliev",
+          "role": "Website developer",
+          "phone": "+38 (095) 188-03-92",
+          "photo_path": "/imgs/contacts/anton-vasyliev.webp",
+          "messenger_links": {}
+        },
+        {
           "contact_topic": "Partnerships and business proposals",
           "full_name": "Volodymyr Markovych",
           "role": "Founder",
           "phone": "+38 (066) 728-23-02",
-          "photo_path": "/imgs/contacts/worker-3.svg",
+          "photo_path": "/imgs/contacts/volodymyr-markovych.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_business",
             "viber": "viber://chat?number=%2B380667282302",
@@ -2487,7 +2563,7 @@
           "full_name": "Artem Kryvorutchenko",
           "role": "Founder",
           "phone": "+38 (050) 957-66-74",
-          "photo_path": "/imgs/contacts/worker-4.svg",
+          "photo_path": "/imgs/contacts/artem-kryvorutchenko.webp",
           "messenger_links": {
             "viber": "viber://chat?number=%2B380509576674",
             "email": "mailto:partnership@crm-vortex.com"
@@ -3133,7 +3209,7 @@
           "full_name": "Kristina Vasylyniak",
           "role": "Wsparcie techniczne",
           "phone": "+38 (097) 866-36-90",
-          "photo_path": "/imgs/contacts/worker-1.svg",
+          "photo_path": "/imgs/contacts/kristina-vasylyniak.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_support",
             "viber": "viber://chat?number=%2B380978663690",
@@ -3142,11 +3218,22 @@
           }
         },
         {
+          "contact_topic": "Wersja próbna i konsultacje",
+          "full_name": "Wsparcie techniczne",
+          "role": "Vortex",
+          "phone": "+38 (050) 888-58-31",
+          "photo_path": "",
+          "messenger_links": {
+            "telegram": "https://t.me/+380508885831",
+            "viber": "viber://chat?number=%2B380508885831"
+          }
+        },
+        {
           "contact_topic": "Integracje, pytania techniczne i rozwój",
           "full_name": "Oleksandr Vasyliev",
           "role": "Programista",
           "phone": "+38 (095) 677-50-02",
-          "photo_path": "/imgs/contacts/worker-2.svg",
+          "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_development",
             "viber": "viber://chat?number=%2B380956775002",
@@ -3155,11 +3242,19 @@
           }
         },
         {
+          "contact_topic": "Tworzenie stron internetowych",
+          "full_name": "Anton Vasyliev",
+          "role": "Programista stron internetowych",
+          "phone": "+38 (095) 188-03-92",
+          "photo_path": "/imgs/contacts/anton-vasyliev.webp",
+          "messenger_links": {}
+        },
+        {
           "contact_topic": "Współpraca i propozycje biznesowe",
           "full_name": "Volodymyr Markovych",
           "role": "Założyciel",
           "phone": "+38 (066) 728-23-02",
-          "photo_path": "/imgs/contacts/worker-3.svg",
+          "photo_path": "/imgs/contacts/volodymyr-markovych.webp",
           "messenger_links": {
             "telegram": "https://t.me/vortex_business",
             "viber": "viber://chat?number=%2B380667282302",
@@ -3171,7 +3266,7 @@
           "full_name": "Artem Kryvorutchenko",
           "role": "Założyciel",
           "phone": "+38 (050) 957-66-74",
-          "photo_path": "/imgs/contacts/worker-4.svg",
+          "photo_path": "/imgs/contacts/artem-kryvorutchenko.webp",
           "messenger_links": {
             "viber": "viber://chat?number=%2B380509576674",
             "email": "mailto:partnership@crm-vortex.com"
