@@ -5,7 +5,8 @@ import AboutUsComponent from "../components/AboutUsComponent";
 import HeroPageSliderSection from "../components/HeroPageSliderSection";
 import WhyVortexComponent from "../components/WhyVortexComponent";
 import VortexAudienceComponent from "../components/VortexAudienceComponent";
-import ClientTestimonialsComponent from "../components/ClientTestimonialsComponent";
+// Testimonials are hidden for now; uncomment this import and the block below to show them again.
+// import ClientTestimonialsComponent from "../components/ClientTestimonialsComponent";
 import IntegrationsNetworkComponent from "../components/integrations/IntegrationsNetworkComponent";
 import IntegrationsCatalogComponent from "../components/integrations/IntegrationsCatalogComponent";
 import VortexSyncComponent from "../components/integrations/VortexSyncComponent";
@@ -29,7 +30,7 @@ function MainPage() {
           {home?.why_vortex_section?.visible !== false && <WhyVortexComponent/>}
           <div className="audience-testimonials-group">
               {home?.vortex_audience_section?.visible !== false && <VortexAudienceComponent/>}
-              {home?.client_testimonials_section?.visible !== false && <ClientTestimonialsComponent/>}
+              {/* {home?.client_testimonials_section?.visible !== false && <ClientTestimonialsComponent/>} */}
           </div>
           {home?.suppliers_section?.visible !== false && <IntegrationsNetworkComponent/>}
           {home?.integrations_catalog_section?.visible !== false && <IntegrationsCatalogComponent/>}

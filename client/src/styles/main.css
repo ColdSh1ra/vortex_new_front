@@ -2362,6 +2362,14 @@
 .app-shell.home-route .section-container.why-vortex-section { padding-top: 0; }
 .app-shell.home-route .section-container.vortex-audience-section { margin-bottom: var(--section-gap); padding-bottom: 0; }
 .app-shell.home-route .section-container.client-testimonials-section { padding-top: 0; }
+/* With the testimonials hidden, the audience block ends the group. Leave room for the group's
+   bottom gradient as the testimonials did: as padding on the group, since the audience block has
+   its own background and its margin would collapse out of the group. */
+.app-shell.home-route .audience-testimonials-group > .vortex-audience-section:last-child { margin-bottom: 0; }
+.app-shell.home-route .audience-testimonials-group:not(:has(.client-testimonials-section)) { padding-bottom: 148px; }
+@media (max-width: 768px) {
+  .app-shell.home-route .audience-testimonials-group:not(:has(.client-testimonials-section)) { padding-bottom: 110px; }
+}
 .app-shell.home-route .section-container.integrations-network-section { margin-bottom: var(--section-gap); }
 .app-shell.home-route .section-container.vortex-sync-section { padding-bottom: 0; }
 .app-shell.home-route .section-container.car-service-overview-section { padding-bottom: 0; padding-top: var(--section-gap); }
