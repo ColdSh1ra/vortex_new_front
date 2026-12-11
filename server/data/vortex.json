@@ -407,8 +407,8 @@
         },
         {
           "contact_topic": "Для отримання тестової версії / з питань консультації",
-          "full_name": "Технічна підтримка",
-          "role": "Vortex",
+          "full_name": "Павло Калинич",
+          "role": "Тех. підтримка",
           "phone": "+38 (050) 888-58-31",
           "photo_path": "/imgs/contacts/technical-support.webp",
           "messenger_links": {
@@ -419,7 +419,7 @@
         {
           "contact_topic": "По питанням інтеграцій / тех. питанням / розробкам",
           "full_name": "Олександр Васильєв",
-          "role": "Розробник",
+          "role": "Старший розробник",
           "phone": "+38 (095) 677-50-02",
           "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
@@ -435,7 +435,10 @@
           "role": "Розробник веб-сайтів",
           "phone": "+38 (095) 188-03-92",
           "photo_path": "/imgs/contacts/anton-vasyliev.webp",
-          "messenger_links": {}
+          "messenger_links": {
+            "telegram": "https://t.me/antonvasylyev",
+            "viber": "viber://chat?number=%2B380951880392"
+          }
         },
         {
           "contact_topic": "По питанням співпраці / бізнес пропозицій / тощо",
@@ -1110,8 +1113,8 @@
         },
         {
           "contact_topic": "Zkušební verze a konzultace",
-          "full_name": "Technická podpora",
-          "role": "Vortex",
+          "full_name": "Pavlo Kalynych",
+          "role": "Technická podpora",
           "phone": "+38 (050) 888-58-31",
           "photo_path": "/imgs/contacts/technical-support.webp",
           "messenger_links": {
@@ -1122,7 +1125,7 @@
         {
           "contact_topic": "Integrace, technické dotazy a vývoj",
           "full_name": "Oleksandr Vasyliev",
-          "role": "Vývojář",
+          "role": "Senior vývojář",
           "phone": "+38 (095) 677-50-02",
           "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
@@ -1138,7 +1141,10 @@
           "role": "Vývojář webových stránek",
           "phone": "+38 (095) 188-03-92",
           "photo_path": "/imgs/contacts/anton-vasyliev.webp",
-          "messenger_links": {}
+          "messenger_links": {
+            "telegram": "https://t.me/antonvasylyev",
+            "viber": "viber://chat?number=%2B380951880392"
+          }
         },
         {
           "contact_topic": "Spolupráce a obchodní nabídky",
@@ -1813,8 +1819,8 @@
         },
         {
           "contact_topic": "Skúšobná verzia a konzultácie",
-          "full_name": "Technická podpora",
-          "role": "Vortex",
+          "full_name": "Pavlo Kalynych",
+          "role": "Technická podpora",
           "phone": "+38 (050) 888-58-31",
           "photo_path": "/imgs/contacts/technical-support.webp",
           "messenger_links": {
@@ -1825,7 +1831,7 @@
         {
           "contact_topic": "Integrácie, technické otázky a vývoj",
           "full_name": "Oleksandr Vasyliev",
-          "role": "Vývojár",
+          "role": "Senior vývojár",
           "phone": "+38 (095) 677-50-02",
           "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
@@ -1841,7 +1847,10 @@
           "role": "Vývojár webových stránok",
           "phone": "+38 (095) 188-03-92",
           "photo_path": "/imgs/contacts/anton-vasyliev.webp",
-          "messenger_links": {}
+          "messenger_links": {
+            "telegram": "https://t.me/antonvasylyev",
+            "viber": "viber://chat?number=%2B380951880392"
+          }
         },
         {
           "contact_topic": "Spolupráca a obchodné ponuky",
@@ -2516,8 +2525,8 @@
         },
         {
           "contact_topic": "For a trial version or consultation",
-          "full_name": "Technical support",
-          "role": "Vortex",
+          "full_name": "Pavlo Kalynych",
+          "role": "Technical support",
           "phone": "+38 (050) 888-58-31",
           "photo_path": "/imgs/contacts/technical-support.webp",
           "messenger_links": {
@@ -2528,7 +2537,7 @@
         {
           "contact_topic": "Integrations, technical questions and development",
           "full_name": "Oleksandr Vasyliev",
-          "role": "Developer",
+          "role": "Senior developer",
           "phone": "+38 (095) 677-50-02",
           "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
@@ -2544,7 +2553,10 @@
           "role": "Website developer",
           "phone": "+38 (095) 188-03-92",
           "photo_path": "/imgs/contacts/anton-vasyliev.webp",
-          "messenger_links": {}
+          "messenger_links": {
+            "telegram": "https://t.me/antonvasylyev",
+            "viber": "viber://chat?number=%2B380951880392"
+          }
         },
         {
           "contact_topic": "Partnerships and business proposals",
@@ -3219,8 +3231,8 @@
         },
         {
           "contact_topic": "Wersja próbna i konsultacje",
-          "full_name": "Wsparcie techniczne",
-          "role": "Vortex",
+          "full_name": "Pavlo Kalynych",
+          "role": "Wsparcie techniczne",
           "phone": "+38 (050) 888-58-31",
           "photo_path": "/imgs/contacts/technical-support.webp",
           "messenger_links": {
@@ -3231,7 +3243,7 @@
         {
           "contact_topic": "Integracje, pytania techniczne i rozwój",
           "full_name": "Oleksandr Vasyliev",
-          "role": "Programista",
+          "role": "Starszy programista",
           "phone": "+38 (095) 677-50-02",
           "photo_path": "/imgs/contacts/oleksandr-vasyliev.webp",
           "messenger_links": {
@@ -3247,7 +3259,10 @@
           "role": "Programista stron internetowych",
           "phone": "+38 (095) 188-03-92",
           "photo_path": "/imgs/contacts/anton-vasyliev.webp",
-          "messenger_links": {}
+          "messenger_links": {
+            "telegram": "https://t.me/antonvasylyev",
+            "viber": "viber://chat?number=%2B380951880392"
+          }
         },
         {
           "contact_topic": "Współpraca i propozycje biznesowe",
