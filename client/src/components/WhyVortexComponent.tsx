@@ -43,7 +43,7 @@ function WhyVortexComponent() {
             >
               {content.cards.map((card, index) => (
                 <article className="why-vortex-card" key={`${card.title}-${index}`}>
-                  {card.image_src && <img className="why-vortex-mark" src={card.image_src} alt="" loading="lazy" />}
+                  {card.image_src && <img className="why-vortex-mark" src={card.image_src} alt="" loading="lazy" draggable={false} />}
                   <span className="why-vortex-number">{index + 1}/</span>
                   <h3>{card.title}</h3>
                   <p>{card.description}</p>

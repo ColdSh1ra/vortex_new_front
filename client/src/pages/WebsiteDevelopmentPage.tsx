@@ -92,7 +92,7 @@ function LegacyWebsiteDevelopmentPage() {
             {WEBSITE_EXAMPLES.map((example) => (
               <article className="websites-example" key={example.id}>
                 <div className="websites-preview">
-                  <img src={websiteExampleImage(example.id)} alt={t('websites.preview', { name: example.name })} width="1280" height="2000" loading="lazy" decoding="async" />
+                  <img src={websiteExampleImage(example.id)} alt={t('websites.preview', { name: example.name })} width="1280" height="2000" loading="lazy" decoding="async" draggable={false} />
                 </div>
                 <div className="websites-example-badges">
                   <span className="websites-template-badge">{t('websites.paidTemplate')}</span>

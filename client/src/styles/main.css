@@ -9,13 +9,13 @@
   height: 100%;
   max-height: 100vh;
   gap: -200px;
-  border-radius: 40px;
-  overflow: hidden;
   position: absolute;
 }
 .section-container.hero-page .hero-page-shadow-container img.hero-page-image{
   position: absolute;
-  bottom: 0;
+  /* Turned -25deg, each screenshot reaches ~150px below its box. Lift it so the whole
+     screenshot stays visible and ends in the gap above the next section. */
+  bottom: 70px;
   display: block;
   height: auto;
   width: 800px;
@@ -43,6 +43,34 @@
   left: -150px;
   top: 0px;
   animation: logo-spin infinite 120s linear;
+}
+
+/* Default logo, inlined: the outer ring and the inner disk turn in opposite directions,
+   like the trial request form logo. */
+.section-container.hero-page .hero-vortex-logo{
+  height: 477px;
+  left: -150px;
+  opacity: .15;
+  top: 0;
+  width: 481px;
+}
+.section-container.hero-page .hero-vortex-logo .vortex-logo-outer,
+.section-container.hero-page .hero-vortex-logo .vortex-logo-inner{
+  transform-box: view-box;
+  /* Center of the white disk, so both rings turn in place. */
+  transform-origin: 240.42px 237.64px;
+}
+.section-container.hero-page .hero-vortex-logo .vortex-logo-outer{
+  animation: logo-spin 140s linear infinite;
+}
+.section-container.hero-page .hero-vortex-logo .vortex-logo-inner{
+  animation: logo-spin 140s linear infinite reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-container.hero-page .hero-vortex-logo .vortex-logo-outer,
+  .section-container.hero-page .hero-vortex-logo .vortex-logo-inner{
+    animation: none;
+  }
 }
 
 .section-container.hero-page .homepage-text-container{
@@ -97,7 +125,8 @@
     width: 520px;
   }
 
-  .section-container.hero-page .absolute-container.image.vortex-logo{
+  .section-container.hero-page .absolute-container.image.vortex-logo,
+  .section-container.hero-page .hero-vortex-logo{
     display: none;
   }
 

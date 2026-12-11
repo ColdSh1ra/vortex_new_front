@@ -45,7 +45,7 @@ function ClientTestimonialsComponent() {
                 <article className="testimonial-card" key={`${review.company_name}-${index}`}>
                   <header>
                     <div className="testimonial-logo-frame">
-                      {review.image_src && <img src={review.image_src} {...imageSize(review.image_src)} loading="lazy" decoding="async" alt="" />}
+                      {review.image_src && <img src={review.image_src} {...imageSize(review.image_src)} loading="lazy" decoding="async" alt="" draggable={false} />}
                     </div>
                     <div>
                       <h3>{review.company_name}</h3>

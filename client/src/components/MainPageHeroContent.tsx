@@ -5,6 +5,7 @@ import { useI18n } from '../context/ContentContext';
 import { useInitialContent } from '../context/ContentContext';
 import BlueContainerBlock from "../components/default/BlueContainerBlock";
 import ButtonFill from "../components/default/ButtonFIll";
+import AnimatedVortexLogo from "./default/AnimatedVortexLogo";
 
 function MainPageHeroContent() {
   const { t, language } = useI18n();
@@ -12,6 +13,8 @@ function MainPageHeroContent() {
     const content = useInitialContent();
     const hero=content?.homepage.hero;
     const screenshots=hero ? hero.screenshots : [1,2,3].map(number=>({image:'/imgs/vx-screenshot-'+number+'.png',alt:''}));
+    // The default background logo is the Vortex mark: draw it inline so its rings turn like the form's.
+    const customLogo=hero?.image && hero.image!=='/bgs/logo2.svg' ? hero.image : '';
     const follow=(target:string)=>{if(target.startsWith('#'))document.getElementById(target.slice(1))?.scrollIntoView({behavior:'smooth'});else if(/^(https:|mailto:|tel:)/.test(target))window.location.assign(target);else navigate(localizedUrl(target,language));};
 
     const [titleAccent = '', ...titleLines] = content?.homepage.title.split('\n') ?? [];
@@ -21,9 +24,11 @@ function MainPageHeroContent() {
             {content && (
                 <>
                     <div className={'radial-bg-container absolute-container'}/>
-                    {(!hero || hero.image) && <img className={'absolute-container image vortex-logo'} src={hero ? hero.image : '/bgs/logo2.svg'} alt={hero ? hero.image_alt : 'Vortex'}/>}
+                    {customLogo
+                        ? <img className={'absolute-container image vortex-logo'} src={customLogo} alt={hero?.image_alt ?? ''} draggable={false}/>
+                        : (!hero || hero.image) && <AnimatedVortexLogo className={'absolute-container vortex-logo hero-vortex-logo'}/>}
                     <div className={'hero-page-shadow-container display-flex align-content-center absolute-container'}>
-                        {screenshots.map((image,index)=>image.image&&<img key={index} className={'hero-page-image screen-shot-'+(index+1)} src={image.image} alt={image.alt} {...imageSize(image.image)} decoding="async" fetchPriority={index===1?'high':'auto'}/>)}
+                        {screenshots.map((image,index)=>image.image&&<img key={index} className={'hero-page-image screen-shot-'+(index+1)} src={image.image} alt={image.alt} {...imageSize(image.image)} decoding="async" fetchPriority={index===1?'high':'auto'} draggable={false}/>)}
                     </div>
                     <BlueContainerBlock
                         ShowHeading={true}
