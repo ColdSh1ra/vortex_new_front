@@ -7,6 +7,7 @@
   "linksTitle": "Oferty partnera",
   "back": "Wszystkie integracje",
   "relatedTitle": "Inne integracje z Vortex",
+  "openScreenshot": "Otwórz zrzut ekranu",
   "pages": {
     "tecdoc": {
       "title": "TecDoc Inside",
@@ -182,7 +183,29 @@
           ]
         }
       ],
-      "links": []
+      "links": [],
+      "steps": {
+        "title": "Jak utworzyć list przewozowy ekspresowy",
+        "lead": "List przewozowy do zamówienia tworzysz bezpośrednio w Vortex, w oknie z czterech kroków. Kliknij zrzut ekranu, aby otworzyć go w całości w nowej karcie.",
+        "items": [
+          {
+            "title": "Nadawca",
+            "description": "Wybierz nadawcę, osobę kontaktową, miasto i oddział, z którego wysyłasz paczkę. Jeśli podłączono kilka kont, właściwe wybierasz u góry okna."
+          },
+          {
+            "title": "Odbiorca",
+            "description": "Wskaż, kto odbiera paczkę — osoba prywatna czy firma — oraz imię i nazwisko i numer telefonu. Następnie wybierz dostawę do oddziału lub pod adres."
+          },
+          {
+            "title": "Parametry przesyłki",
+            "description": "Dodaj opis, wagę i wymiary każdej paczki, płatnika i formę płatności za dostawę oraz deklarowaną wartość. W razie potrzeby włącz „Przekaz pieniężny” lub „Kontrolę płatności” i kliknij „Utwórz”."
+          },
+          {
+            "title": "List przewozowy gotowy",
+            "description": "Vortex pokazuje numer utworzonego listu przewozowego, koszt i przewidywany termin dostawy, a także ostrzeżenia, jeśli zwróciła je Nova Poshta."
+          }
+        ]
+      }
     },
     "turboSMS": {
       "title": "TurboSMS",

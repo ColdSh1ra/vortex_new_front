@@ -14,13 +14,15 @@ type ApiIntegrationDefinition = {
   sectionImageIndexes?: (number | null)[];
   /** Two neighbouring sections shown as one block: both texts side by side, their screenshots in a row below. */
   pairedSections?: [number, number];
+  /** Indexes of the images shown as numbered steps at the end of the page, in order (texts in the page's `steps`). */
+  stepImageIndexes?: number[];
 };
 
 export const API_INTEGRATIONS: ApiIntegrationDefinition[] = [
   { slug: 'tecdoc', imageSrc: '/imgs/api-integrations/tecdoc-int-logo.svg', images: ['tecdoc-VIN.jpg', 'tecdoc-parts-categories.png', 'tecdoc-screenshot-2.jpg', 'tecdoc-parts.png'].map(file => screenshots + file) },
   { slug: 'checkbox', imageSrc: '/imgs/api-integrations/checkbox-int-logo.svg', images: ['checkbox_screenshot_paydesk.png', 'checkbox_screenshot_shop.png'].map(file => screenshots + file) },
   { slug: 'vchasno', imageSrc: '/imgs/api-integrations/vchasno-kasa-logo.svg', images: ['vchasno-kasa-flow.svg', 'vchasno-kasa-settings.svg'].map(file => screenshots + file) },
-  { slug: 'nova_poshta', imageSrc: '/imgs/api-integrations/np-int-logo.svg', images: ['novaposhta_screenshot_sender.png', 'np_step1.png', 'np_step_2.png', 'np_step_3.png', 'np_step_4.png'].map(file => screenshots + file), sectionImageIndexes: [0, 1, null] },
+  { slug: 'nova_poshta', imageSrc: '/imgs/api-integrations/np-int-logo.svg', images: ['novaposhta_screenshot_sender.png', 'np_step1.png', 'np_step_2.png', 'np_step_3.png', 'np_step_4.png'].map(file => screenshots + file), sectionImageIndexes: [0, null, null], stepImageIndexes: [1, 2, 3, 4] },
   { slug: 'turboSMS', imageSrc: '/imgs/api-integrations/turbosms-int-logo.svg', images: ['turbosms_screenshot_blured.jpg', 'turbosms_screenshot_send_message_blured.jpg'].map(file => screenshots + file) },
   { slug: 'bank_API', imageSrc: '/imgs/api-integrations/banks-api-int-logo.svg', images: ['bankapi_screenshot-400h.png', 'bankapi_history.png'].map(file => screenshots + file), pairedSections: [0, 1] },
   { slug: 'binotel', imageSrc: '/imgs/api-integrations/binotel-int-logo.svg', images: ['binotel_call_history.png', 'binotel_call.png'].map(file => screenshots + file) },
@@ -31,6 +33,7 @@ export type IntegrationPageCopy = {
   lead: string;
   sections: { title: string; paragraphs: string[]; items: string[] }[];
   links: { label: string; href: string }[];
+  steps?: { title: string; lead: string; items: { title: string; description: string }[] };
 };
 
 export type IntegrationLocaleCopy = {
@@ -42,6 +45,7 @@ export type IntegrationLocaleCopy = {
   linksTitle: string;
   back: string;
   relatedTitle: string;
+  openScreenshot: string;
   pages: Record<string, IntegrationPageCopy>;
 };
 

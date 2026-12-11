@@ -7,6 +7,7 @@
   "linksTitle": "Nabídky partnera",
   "back": "Všechny integrace",
   "relatedTitle": "Další integrace s Vortex",
+  "openScreenshot": "Otevřít snímek obrazovky",
   "pages": {
     "tecdoc": {
       "title": "TecDoc Inside",
@@ -182,7 +183,29 @@
           ]
         }
       ],
-      "links": []
+      "links": [],
+      "steps": {
+        "title": "Jak vytvořit expresní nákladní list",
+        "lead": "Nákladní list k objednávce vytvoříte přímo ve Vortexu, v okně o čtyřech krocích. Kliknutím na snímek obrazovky ho otevřete celý na nové kartě.",
+        "items": [
+          {
+            "title": "Odesílatel",
+            "description": "Vyberte odesílatele, kontaktní osobu, město a pobočku, ze které zásilku posíláte. Pokud je připojeno více účtů, potřebný vyberete v horní části okna."
+          },
+          {
+            "title": "Příjemce",
+            "description": "Uveďte, kdo zásilku přijímá — soukromá osoba, nebo organizace — a jméno a telefonní číslo. Poté zvolte doručení na pobočku, nebo na adresu."
+          },
+          {
+            "title": "Parametry zásilky",
+            "description": "Přidejte popis, hmotnost a rozměry každého balíku, plátce a způsob platby za doručení a deklarovanou hodnotu. V případě potřeby zapněte „Peněžní převod“ nebo „Kontrolu platby“ a klikněte na „Vytvořit“."
+          },
+          {
+            "title": "Nákladní list je hotový",
+            "description": "Vortex zobrazí číslo vytvořeného nákladního listu, cenu a předpokládaný termín doručení a také upozornění, pokud je Nova Poshta vrátila."
+          }
+        ]
+      }
     },
     "turboSMS": {
       "title": "TurboSMS",

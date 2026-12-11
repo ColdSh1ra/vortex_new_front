@@ -48,6 +48,21 @@
 .integration-detail-pair-copy > section { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--integration-block-gap); }
 .integration-detail-pair-gallery { align-items: start; display: grid; gap: 24px; grid-template-columns: var(--pair-columns, repeat(2, minmax(0, 1fr))); }
 .integration-detail-pair-gallery .integration-detail-illustration { align-self: stretch; }
+.integration-steps { margin-top: var(--integration-section-gap); }
+.integration-steps-header { margin-bottom: var(--integration-block-gap); max-width: 760px; }
+.integration-steps-header > p { color: var(--blue-color-2); font-size: 20px; line-height: 1.5; margin: 16px 0 0; }
+.integration-steps-list { display: grid; gap: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.integration-step { background: #f1f2f4; border-radius: 20px; display: flex; flex-direction: column; padding: 24px; }
+.integration-step-number { color: var(--blue-color-2); display: block; font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+.integration-step h3 { font-size: 22px; line-height: 1.25; margin: 0 0 10px; }
+.integration-step > p { color: var(--blue-color-2); font-size: 17px; line-height: 1.45; margin: 0 0 20px; }
+/* A fixed-height preview of the screenshot; the link opens it in full in a new tab. */
+.integration-step-image { background: #fff; border: 1px solid #e1e4e9; border-radius: 12px; display: block; margin-top: auto; overflow: hidden; position: relative; }
+.integration-step-image img { display: block; height: 260px; object-fit: cover; object-position: top center; width: 100%; }
+/* A landscape screenshot would lose its sides to cover: show it whole instead. */
+.integration-step-image.is-wide img { object-fit: contain; object-position: center; padding-bottom: 48px; }
+.integration-step-open { background: rgb(46 51 66 / .88); border-radius: 999px; bottom: 12px; color: #fff; font-size: 14px; font-weight: 600; left: 50%; padding: 6px 14px; position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.integration-step-image:hover .integration-step-open, .integration-step-image:focus-visible .integration-step-open { background: var(--orange-bg-color); color: var(--grey-dark-text); }
 .integration-screenshot-gallery { align-items: center; display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--integration-block-gap); }
 .integration-detail-illustration img { border-radius: 12px; display: block; height: auto; max-width: 100%; width: 100%; }
 .integration-detail-copy { color: var(--blue-color-2); font-size: 20px; line-height: 1.55; }
@@ -81,6 +96,7 @@
 #integration-features { scroll-margin-top: 80px; }
 
 @media (max-width: 1100px) {
+  .integration-steps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .integration-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); }
   .integration-hero-logo { min-height: 240px; padding: 32px 24px; }
   .integration-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -97,7 +113,7 @@
   .integration-hero-logo { min-height: 180px; padding: 32px; }
   .integration-hero-logo img { max-height: 100px; max-width: 280px; }
   .integration-primary-link, .integration-secondary-link { justify-content: center; }
-  .integration-feature-grid, .integration-detail-section, .integration-partner-grid, .integration-screenshot-gallery, .integration-detail-pair-copy, .integration-detail-pair-gallery { grid-template-columns: minmax(0, 1fr); }
+  .integration-feature-grid, .integration-detail-section, .integration-partner-grid, .integration-screenshot-gallery, .integration-detail-pair-copy, .integration-detail-pair-gallery, .integration-steps-list { grid-template-columns: minmax(0, 1fr); }
   .integration-feature-grid { gap: 16px; }
   .integration-feature-grid > li { padding: 24px; }
   .integration-feature-number { margin-bottom: 16px; }

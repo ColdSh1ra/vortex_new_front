@@ -32,8 +32,16 @@ export default function IntegrationPage() {
   }
 
   const sectionImageIndexes = page.sections.map((_, index) => integration.sectionImageIndexes ? integration.sectionImageIndexes[index] : index);
-  const galleryImages = cmsPage ? cmsPage.gallery : integration.images.filter((_, index) => !sectionImageIndexes.includes(index)).map((image,index)=>({id:String(index),image,alt:page.title}));
-  const pairedSections = cms ? undefined : API_INTEGRATIONS.find((item) => item.slug === integration.slug)?.pairedSections;
+  const definition = cms ? undefined : API_INTEGRATIONS.find((item) => item.slug === integration.slug);
+  const pairedSections = definition?.pairedSections;
+  const stepImageIndexes = definition?.stepImageIndexes ?? [];
+  const steps = cms ? undefined : getIntegrationCopy(language).pages[integration.slug]?.steps;
+  const stepItems = steps ? steps.items.map((step, index) => {
+    const image = integration.images[stepImageIndexes[index]];
+    const size: { width?: number; height?: number } = image ? imageSize(image) : {};
+    return { ...step, image, wide: Boolean(size.width && size.height && size.width > size.height) };
+  }) : [];
+  const galleryImages = cmsPage ? cmsPage.gallery : integration.images.filter((_, index) => !sectionImageIndexes.includes(index) && !stepImageIndexes.includes(index)).map((image,index)=>({id:String(index),image,alt:page.title}));
   const sectionImage = (index: number) => {
     const cmsSection = cmsPage?.sections[index];
     const imageIndex = sectionImageIndexes[index];
@@ -142,6 +150,26 @@ export default function IntegrationPage() {
             </figure>
           ))}
         </div>}
+
+        {steps && <section className="integration-steps" aria-labelledby="integration-steps-heading">
+          <header className="integration-steps-header">
+            <h2 id="integration-steps-heading">{steps.title}</h2>
+            <p>{steps.lead}</p>
+          </header>
+          <ol className="integration-steps-list">
+            {stepItems.map((step, index) => (
+              <li className="integration-step" key={step.title}>
+                <span className="integration-step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}/</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                {step.image && <a className={`integration-step-image${step.wide ? ' is-wide' : ''}`} href={step.image} target="_blank" rel="noopener noreferrer" aria-label={`${getIntegrationCopy(language).openScreenshot}: ${step.title}`}>
+                  <img src={step.image} {...imageSize(step.image)} alt={step.title} loading="lazy" decoding="async" />
+                  <span className="integration-step-open" aria-hidden="true">{getIntegrationCopy(language).openScreenshot} ↗</span>
+                </a>}
+              </li>
+            ))}
+          </ol>
+        </section>}
 
         {page.links.length > 0 && <section className="integration-partner-links" aria-labelledby="integration-partner-heading">
           <h2 id="integration-partner-heading">{copy.linksTitle}</h2>

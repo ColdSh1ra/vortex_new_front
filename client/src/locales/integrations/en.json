@@ -7,6 +7,7 @@
   "linksTitle": "Partner offers",
   "back": "All integrations",
   "relatedTitle": "More integrations with Vortex",
+  "openScreenshot": "Open screenshot",
   "pages": {
     "tecdoc": {
       "title": "TecDoc Inside",
@@ -182,7 +183,29 @@
           ]
         }
       ],
-      "links": []
+      "links": [],
+      "steps": {
+        "title": "How to create an express waybill",
+        "lead": "A waybill for an order is created right in Vortex, in a four-step window. Click a screenshot to open it in full in a new tab.",
+        "items": [
+          {
+            "title": "Sender",
+            "description": "Choose the sender, contact person, city and branch you are shipping from. If several accounts are connected, pick the one you need at the top of the window."
+          },
+          {
+            "title": "Recipient",
+            "description": "Enter who receives the parcel — a private person or a company — with their full name and phone number. Then choose delivery to a branch or to an address."
+          },
+          {
+            "title": "Shipment details",
+            "description": "Add a description, the weight and dimensions of each parcel, who pays for delivery and how, and the declared value. Turn on “Cash on delivery” or “Payment control” if needed, then click “Create”."
+          },
+          {
+            "title": "Waybill created",
+            "description": "Vortex shows the new waybill number, the delivery cost and the estimated delivery date, plus any warnings returned by Nova Poshta."
+          }
+        ]
+      }
     },
     "turboSMS": {
       "title": "TurboSMS",
