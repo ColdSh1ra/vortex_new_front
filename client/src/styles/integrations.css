@@ -42,6 +42,12 @@
 .integration-detail-section.has-illustration > h2 { grid-column: 1 / -1; }
 .integration-detail-illustration { align-self: center; background: #f1f2f4; border: 1px solid #e1e4e9; border-radius: 20px; margin: 0; overflow: hidden; padding: 8px; }
 .integration-detail-illustration a { display: block; }
+.integration-detail-pair { display: grid; gap: var(--integration-block-gap); }
+.integration-detail-pair-copy { display: grid; gap: clamp(40px, 5vw, 48px) clamp(32px, 4vw, 64px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Each text spans two shared rows (heading, copy), so both paragraphs start at the same height. */
+.integration-detail-pair-copy > section { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--integration-block-gap); }
+.integration-detail-pair-gallery { align-items: start; display: grid; gap: 24px; grid-template-columns: var(--pair-columns, repeat(2, minmax(0, 1fr))); }
+.integration-detail-pair-gallery .integration-detail-illustration { align-self: stretch; }
 .integration-screenshot-gallery { align-items: center; display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--integration-block-gap); }
 .integration-detail-illustration img { border-radius: 12px; display: block; height: auto; max-width: 100%; width: 100%; }
 .integration-detail-copy { color: var(--blue-color-2); font-size: 20px; line-height: 1.55; }
@@ -91,7 +97,7 @@
   .integration-hero-logo { min-height: 180px; padding: 32px; }
   .integration-hero-logo img { max-height: 100px; max-width: 280px; }
   .integration-primary-link, .integration-secondary-link { justify-content: center; }
-  .integration-feature-grid, .integration-detail-section, .integration-partner-grid, .integration-screenshot-gallery { grid-template-columns: minmax(0, 1fr); }
+  .integration-feature-grid, .integration-detail-section, .integration-partner-grid, .integration-screenshot-gallery, .integration-detail-pair-copy, .integration-detail-pair-gallery { grid-template-columns: minmax(0, 1fr); }
   .integration-feature-grid { gap: 16px; }
   .integration-feature-grid > li { padding: 24px; }
   .integration-feature-number { margin-bottom: 16px; }

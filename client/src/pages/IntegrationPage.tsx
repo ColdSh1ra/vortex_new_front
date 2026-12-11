@@ -1,5 +1,6 @@
 import ChevronCircle from '../components/default/ChevronCircle';
 import { imageSize } from '../utils/imageSize';
+import type { CSSProperties } from 'react';
 import { useParams } from 'react-router-dom';
 import Link from '../components/default/LocalizedLink';
 import { useI18n } from '../context/ContentContext';
@@ -32,6 +33,12 @@ export default function IntegrationPage() {
 
   const sectionImageIndexes = page.sections.map((_, index) => integration.sectionImageIndexes ? integration.sectionImageIndexes[index] : index);
   const galleryImages = cmsPage ? cmsPage.gallery : integration.images.filter((_, index) => !sectionImageIndexes.includes(index)).map((image,index)=>({id:String(index),image,alt:page.title}));
+  const pairedSections = cms ? undefined : API_INTEGRATIONS.find((item) => item.slug === integration.slug)?.pairedSections;
+  const sectionImage = (index: number) => {
+    const cmsSection = cmsPage?.sections[index];
+    const imageIndex = sectionImageIndexes[index];
+    return cmsSection ? cmsSection.image : imageIndex == null ? undefined : integration.images[imageIndex];
+  };
   const related = cms ? Object.values(cms.pages).filter(item=>item.visible).map(item=>({slug:item.slug,imageSrc:item.logo})) : API_INTEGRATIONS;
 
   return (
@@ -79,9 +86,39 @@ export default function IntegrationPage() {
 
         <div className="integration-detail-sections">
           {page.sections.map((section, index) => {
-            const imageIndex = sectionImageIndexes[index];
+            if (pairedSections && index === pairedSections[1]) return null;
+            if (pairedSections && index === pairedSections[0]) {
+              const pair = pairedSections.map((pairIndex) => ({ index: pairIndex, section: page.sections[pairIndex], image: sectionImage(pairIndex) }));
+              const images = pair.filter((item) => item.image);
+              return (
+                <div className="integration-detail-pair" key={`pair-${index}`}>
+                  <div className="integration-detail-pair-copy">
+                    {pair.map(({ index: pairIndex, section: pairSection }) => (
+                      <section aria-labelledby={`integration-detail-${pairIndex}`} key={pairIndex}>
+                        <h2 id={`integration-detail-${pairIndex}`}>{pairSection.title}</h2>
+                        <div className="integration-detail-copy">
+                          {pairSection.paragraphs.map((paragraph, paragraphIndex) => <p key={`${paragraph}-${paragraphIndex}`}>{paragraph}</p>)}
+                          {pairSection.items.length > 0 && <ul>{pairSection.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ul>}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                  {images.length > 0 && <div
+                    className="integration-detail-pair-gallery"
+                    // Column widths follow each screenshot's aspect ratio, so the screenshots in the row are the same height.
+                    style={{ '--pair-columns': images.map(({ image }) => { const size: { width?: number; height?: number } = imageSize(image!); return size.width && size.height ? `minmax(0, ${(size.width / size.height).toFixed(3)}fr)` : 'minmax(0, 1fr)'; }).join(' ') } as CSSProperties}
+                  >
+                    {images.map(({ index: pairIndex, section: pairSection, image }) => (
+                      <figure className="integration-detail-illustration" key={pairIndex}>
+                        <a href={image} target="_blank" rel="noopener noreferrer" aria-label={pairSection.title}><img src={image} {...imageSize(image!)} alt={pairSection.title} loading="lazy" decoding="async" /></a>
+                      </figure>
+                    ))}
+                  </div>}
+                </div>
+              );
+            }
             const cmsSection = cmsPage?.sections[index];
-            const image = cmsSection ? cmsSection.image : imageIndex == null ? undefined : integration.images[imageIndex];
+            const image = sectionImage(index);
             const sectionId = cmsSection?.id ?? String(index);
             return (
               <section className={`integration-detail-section${image ? ' has-illustration' : ''}`} aria-labelledby={`integration-detail-${sectionId}`} key={sectionId}>

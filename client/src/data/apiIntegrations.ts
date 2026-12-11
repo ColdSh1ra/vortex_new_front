@@ -12,6 +12,8 @@ type ApiIntegrationDefinition = {
   imageSrc: string;
   images: string[];
   sectionImageIndexes?: (number | null)[];
+  /** Two neighbouring sections shown as one block: both texts side by side, their screenshots in a row below. */
+  pairedSections?: [number, number];
 };
 
 export const API_INTEGRATIONS: ApiIntegrationDefinition[] = [
@@ -20,7 +22,7 @@ export const API_INTEGRATIONS: ApiIntegrationDefinition[] = [
   { slug: 'vchasno', imageSrc: '/imgs/api-integrations/vchasno-kasa-logo.svg', images: ['vchasno-kasa-flow.svg', 'vchasno-kasa-settings.svg'].map(file => screenshots + file) },
   { slug: 'nova_poshta', imageSrc: '/imgs/api-integrations/np-int-logo.svg', images: ['novaposhta_screenshot_sender.png', 'np_step1.png', 'np_step_2.png', 'np_step_3.png', 'np_step_4.png'].map(file => screenshots + file), sectionImageIndexes: [0, 1, null] },
   { slug: 'turboSMS', imageSrc: '/imgs/api-integrations/turbosms-int-logo.svg', images: ['turbosms_screenshot_blured.jpg', 'turbosms_screenshot_send_message_blured.jpg'].map(file => screenshots + file) },
-  { slug: 'bank_API', imageSrc: '/imgs/api-integrations/banks-api-int-logo.svg', images: ['bankapi_screenshot-400h.png', 'bankapi_history.png'].map(file => screenshots + file) },
+  { slug: 'bank_API', imageSrc: '/imgs/api-integrations/banks-api-int-logo.svg', images: ['bankapi_screenshot-400h.png', 'bankapi_history.png'].map(file => screenshots + file), pairedSections: [0, 1] },
   { slug: 'binotel', imageSrc: '/imgs/api-integrations/binotel-int-logo.svg', images: ['binotel_call_history.png', 'binotel_call.png'].map(file => screenshots + file) },
 ];
 
