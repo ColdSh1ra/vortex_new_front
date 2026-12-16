@@ -7,6 +7,9 @@ const PORT = process.env.PORT || 5001;
 const VORTEX_DATA_PATH = process.env.VORTEX_DATA_PATH
   ? path.resolve(process.env.VORTEX_DATA_PATH)
   : path.join(__dirname, '..', '..', 'data', 'vortex.json');
+// Set on serverless deployments (Vercel), where the filesystem is read-only: published content and
+// upload history then live in MongoDB (database MONGODB_DB, default vortex_site) instead of files.
+const MONGODB_URI = (process.env.MONGODB_URI || '').trim();
 // Shared secret the CMS sends as "Authorization: Bearer <secret>" when uploading content.
 // Uploads are refused while it is empty or shorter than 32 characters.
 const CMS_UPLOAD_SECRET = (process.env.CMS_UPLOAD_SECRET || '').trim();
@@ -33,6 +36,7 @@ const TRUST_PROXY = (process.env.TRUST_PROXY || '').trim();
 module.exports = {
   PORT,
   VORTEX_DATA_PATH,
+  MONGODB_URI,
   CMS_UPLOAD_SECRET,
   TELEGRAM_BOT_TOKEN,
   RECAPTCHA_SECRET_KEY,

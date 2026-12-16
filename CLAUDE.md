@@ -11,10 +11,14 @@ Express 5 on the server, rendered server-side (SSR). Five languages: ua (default
 - `server/` — Express app, MVC: route → controller → service → model.
   - `src/app.js` builds the app (API, sitemap/robots, canonical redirects, static files, SSR).
     It does **not** listen; `src/server.js` calls `app.listen()` for local/VPS runs.
-  - Published content is always the local file `server/data/vortex.json` (`cmsService.snapshot()`);
+  - Published content is stored by `models/contentModel.js` (`cmsService.snapshot()` reads it);
     the site never fetches it from the CMS. The CMS pushes the whole catalog to
-    `POST /api/content/upload` (Bearer `CMS_UPLOAD_SECRET`, `contentUploadService.js`), which keeps a
-    copy as `server/data/vortex-DD-MM-YYYY-<ms>.json` (git-ignored) and replaces `vortex.json`.
+    `POST /api/content/upload` (Bearer `CMS_UPLOAD_SECRET`, `contentUploadService.js`).
+    Without `MONGODB_URI`: it keeps a copy as `server/data/vortex-DD-MM-YYYY-<ms>.json`
+    (git-ignored) and replaces `vortex.json`. With `MONGODB_URI` (Vercel): it stores a version in
+    MongoDB (`models/mongoContentStore.js`, collections `content` + `content_versions`, catalog kept as
+    a JSON string because `ui` keys contain dots). Instances cache it and check the version every 30 s;
+    `vortex.json` is the fallback while MongoDB is empty or unreachable. `content:seed` fills it.
     Contract for the CMS developer: `docs/cms-api/content-upload.md`. `CMS_API_BASE_URL` is now
     only used for editor previews (`?cms_preview=`).
   - Site form (`POST /api/trial-request`) → reCAPTCHA → Telegram + Director (`directorService.js`).
@@ -44,7 +48,7 @@ them without being asked.
 
 Server env lives in `server/.env` (see `server/.env.example`): `TELEGRAM_BOT_TOKEN`,
 `RECAPTCHA_SECRET_KEY`, `RECAPTCHA_ALLOWED_HOSTNAMES`, `CLIENT_ORIGINS`, `TRUST_PROXY`,
-`CMS_UPLOAD_SECRET`, `VORTEX_DATA_PATH` (optional), `CMS_API_BASE_URL`, `BLOG_API_BASE_URL`,
+`CMS_UPLOAD_SECRET`, `VORTEX_DATA_PATH` (optional), `MONGODB_URI` + `MONGODB_DB` (optional), `CMS_API_BASE_URL`, `BLOG_API_BASE_URL`,
 `DIRECTOR_SITE_API`, `DIRECTOR_FORM_SECRET`, `BLOG_DEMO_MODE`.
 Client build-time env lives in `client/.env`: `VITE_API_BASE_URL`, `VITE_RECAPTCHA_SITE_KEY`,
 `VITE_BLOG_DEMO_MODE`. `VITE_*` values are baked into the bundle — never put secrets there.
@@ -61,9 +65,10 @@ Never commit `.env` files or print secret values.
   Globs like `client/dist/**` skip dot-directories, so `.vite/` is listed explicitly.
   If a page returns 503 on Vercel, check the function logs for `Page rendering failed`:
   ENOENT = a file missing from `includeFiles`.
-- The CMS content upload cannot work on Vercel: the function's filesystem is read-only, so
-  `POST /api/content/upload` answers 503 `CONTENT_STORAGE_READ_ONLY` there. It needs a server with
-  a writable `server/data/` (VPS), or a different storage for `vortex.json`.
+- The function's filesystem is read-only, so on Vercel the CMS content upload needs `MONGODB_URI`
+  (otherwise `POST /api/content/upload` answers 503 `CONTENT_STORAGE_READ_ONLY`). Use separate
+  databases (`MONGODB_DB`) for the test site (www.vtx-cdn.com) and production.
+  `vercel:check` runs without env, so it does not exercise MongoDB.
 - The SSR bundle is imported with a literal path in `app.js` so Vercel's file tracer bundles it.
   `client/vite.config.ts` bundles React and react-router into it (`ssr.noExternal`): Vercel's
   tracer ships react-router's `index.mjs` but its runtime (no require(esm)) loads `index.js`.

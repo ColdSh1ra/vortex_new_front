@@ -12,19 +12,22 @@
     "requests:dry": "node scripts/testRequests.js",
     "requests:live": "node scripts/testRequests.js --live",
     "director:check": "node scripts/testDirectorContract.js",
-    "request:real": "node scripts/testRequests.js --live --allow-prod --only=real-request"
+    "request:real": "node scripts/testRequests.js --live --allow-prod --only=real-request",
+    "content:seed": "node scripts/seedContent.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@vercel/functions": "^4.0.1",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "isomorphic-dompurify": "^3.19.0",
-    "jsonwebtoken": "^9.0.3"
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.10.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"

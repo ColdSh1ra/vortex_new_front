@@ -2,6 +2,7 @@ const fs = require('fs').promises;
 const path = require('path');
 const { VORTEX_DATA_PATH } = require('../config/constants');
 const { validateCatalog } = require('./cmsService');
+const contentModel = require('../models/contentModel');
 const sanitizeContent = require('../security/sanitizeContent');
 
 class ContentUploadError extends Error {
@@ -30,9 +31,11 @@ async function replaceFile(file, data) {
 let queue = Promise.resolve();
 
 /**
- * Stores a catalog uploaded by the CMS: first as a dated copy next to vortex.json,
- * then as vortex.json itself (written to a temporary file and renamed, so a reader never
- * sees half a file). Uploads run one at a time; the last one wins.
+ * Stores a catalog uploaded by the CMS. With MongoDB (contentModel.mongo): as a new version that
+ * becomes the published one. Otherwise: first as a dated copy next to vortex.json, then as
+ * vortex.json itself (written to a temporary file and renamed, so a reader never sees half a file).
+ * Either way the response names the copy in `backup`. Uploads run one at a time per instance;
+ * the last one wins.
  */
 async function saveUploadedContent(catalog) {
   try {
@@ -46,6 +49,10 @@ async function saveUploadedContent(catalog) {
   const run = queue.then(async () => {
     const savedAt = new Date();
     const backup = backupFileName(savedAt);
+    if (contentModel.mongo) {
+      const { bytes } = await contentModel.mongo.save(catalog, { version: backup, savedAt, data });
+      return { backup, savedAt: savedAt.toISOString(), bytes };
+    }
     await fs.writeFile(path.join(path.dirname(VORTEX_DATA_PATH), backup), data, { flag: 'wx' });
     await replaceFile(VORTEX_DATA_PATH, data);
     return { backup, savedAt: savedAt.toISOString(), bytes: Buffer.byteLength(data) };
