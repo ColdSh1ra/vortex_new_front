@@ -242,5 +242,29 @@
   "/imgs/contacts/technical-support.webp": {
     "width": 280,
     "height": 280
+  },
+  "/imgs/tecdoc/tecdoc-parts.png": {
+    "width": 701,
+    "height": 414
+  },
+  "/imgs/tecdoc/tecdoc-screenshot.png": {
+    "width": 760,
+    "height": 444
+  },
+  "/imgs/websites/examples/partsdim.webp": {
+    "width": 1280,
+    "height": 2000
+  },
+  "/imgs/websites/examples/trueparts.webp": {
+    "width": 1280,
+    "height": 2000
+  },
+  "/imgs/websites/examples/interauto.webp": {
+    "width": 1280,
+    "height": 2000
+  },
+  "/imgs/websites/examples/optionauto.webp": {
+    "width": 1280,
+    "height": 2000
   }
 }

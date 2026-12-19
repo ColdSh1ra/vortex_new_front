@@ -1,13 +1,22 @@
 'use strict';
 
 // Local, read-only snapshot of website content. Does not contact or publish to CMS.
-// Run from any directory: node scripts/export-cms-content.cjs
+// Run from any directory:
+//   node scripts/export-cms-content.cjs                    full handoff into docs/cms-handoff/2026-11-18
+//   node scripts/export-cms-content.cjs --catalog <file>   only the full catalog for a CMS import:
+//                                                          server/data/vortex.json plus every section the
+//                                                          site otherwise builds from its own code
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const Module = require('node:module');
 const { execFileSync } = require('node:child_process');
 const { buildSections } = require('./cms-export-sections.cjs');
+
+const catalogArgument = process.argv.indexOf('--catalog');
+const catalogFile = catalogArgument >= 0 ? process.argv[catalogArgument + 1] : undefined;
+if (catalogArgument >= 0 && !catalogFile) throw new Error('Usage: node scripts/export-cms-content.cjs --catalog <file>');
+const catalogPath = catalogFile && path.resolve(catalogFile);
 
 const root = path.resolve(__dirname, '..');
 process.chdir(root);
@@ -53,7 +62,7 @@ function variable(file, name) {
   return tsText(`export const value = (${initializer});`, file).value;
 }
 
-fs.mkdirSync(output, { recursive: true });
+if (!catalogPath) fs.mkdirSync(output, { recursive: true });
 const original = readSourceJson('server/data/vortex.json');
 const site = readSourceJson('shared/site.json');
 const { blogCopy } = tsFile('client/src/blog/copy.ts');
@@ -146,7 +155,7 @@ for (const language of languages) {
   };
 
   const { autoshrot, tecdoc, websites, notes } = buildSections({
-    language, base, ui: base.ui, websitePlans: plans.WEBSITE_PLANS, websiteServices: plans.WEBSITE_SERVICES,
+    language, base, ui: base.ui, websitePlans: plans.WEBSITE_PLANS, websiteServices: plans.WEBSITE_SERVICES, websiteExamples: plans.WEBSITE_EXAMPLES,
     isWebsiteServiceIncluded: plans.isWebsiteServiceIncluded, getWebsiteServiceKey: plans.getWebsiteServiceKey,
   });
   Object.assign(base, { autoshrot, tecdoc, websites });
@@ -156,6 +165,8 @@ for (const language of languages) {
     const page = clone(integrationCopy.pages[definition.slug]);
     const card = base.homepage.integrations_catalog_section.cards.find(item => item.link_href === `/integrations/${definition.slug}`);
     const indexes = page.sections.map((_, index) => definition.sectionImageIndexes ? definition.sectionImageIndexes[index] : index);
+    // Step screenshots belong to page.steps, not to the gallery (IntegrationPage.tsx).
+    const stepIndexes = definition.stepImageIndexes ?? [];
     base.integration_pages.pages[definition.slug] = {
       ...page, visible: true, slug: definition.slug, path: `/integrations/${definition.slug}`,
       logo: definition.imageSrc, logo_alt: card?.title ?? page.title,
@@ -164,7 +175,7 @@ for (const language of languages) {
         const image = imageIndex == null ? '' : definition.images[imageIndex] ?? '';
         return { ...section, image, image_alt: image ? section.title : '' };
       }),
-      gallery: definition.images.filter((_, index) => !indexes.includes(index)).map((image, index) => ({ image, alt: `${page.title} — ${index + 1}` })),
+      gallery: definition.images.filter((_, index) => !indexes.includes(index) && !stepIndexes.includes(index)).map(image => ({ image, alt: page.title })),
     };
   }
   base.privacy_policy = { visible: true, ...clone(privacy), updated_at: '2026-11-16' };
@@ -177,6 +188,16 @@ for (const language of languages) {
     title: `${page.title} — ${integrationCopy.eyebrow} | Vortex`, description: page.lead, ...defaults,
   }]));
   all[language] = base;
+}
+
+if (catalogPath) {
+  // The same checks the site runs on POST /api/content/upload, so the file imports without a 422.
+  const { validateCatalog } = require(path.join(root, 'server/src/services/cmsService'));
+  validateCatalog(all);
+  fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
+  fs.writeFileSync(catalogPath, JSON.stringify(all, null, 2) + '\n');
+  console.log(JSON.stringify({ catalog: catalogPath, locales: languages.length, sections: Object.keys(all.ua).length, bytes: fs.statSync(catalogPath).size }));
+  process.exit(0);
 }
 
 writeJson('content.json', all);
@@ -234,7 +255,8 @@ const extraSources = [
   'docs/blog-api-sashko.md', 'docs/vortex-plans.md', 'docs/SEO.md',
   'scripts/export-cms-content.cjs', 'scripts/cms-export-sections.cjs',
 ];
-for (const file of extraSources) record(file);
+// A file removed from the site since this list was written is skipped, not fatal.
+for (const file of extraSources) if (fs.existsSync(path.join(root, file))) record(file);
 for (const file of [...sourceFiles].sort()) {
   const destination = path.join(output, 'raw-source', file);
   fs.mkdirSync(path.dirname(destination), { recursive: true });

@@ -22,6 +22,11 @@ export function visibleCmsMenu(content: VortexContent | null | undefined, items:
     });
 }
 export function formatCmsPrice(price: number, currency: string, language: string) {
+    // The site writes whole euro and dollar prices as "25€" and "$300" in every language.
+    if (Number.isInteger(price) && currency === 'EUR')
+        return `${price}€`;
+    if (Number.isInteger(price) && currency === 'USD')
+        return `$${price}`;
     try {
         return new Intl.NumberFormat(language === 'ua' ? 'uk' : language === 'cz' ? 'cs' : language, { style: 'currency', currency, maximumFractionDigits: 2 }).format(price);
     }

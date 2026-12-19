@@ -10,8 +10,8 @@ const REMOVAL_METHODS = ['manual', 'diagram', 'groups'];
 const WEBSITE_IMAGE_NAMES = ['overview', 'example-free', 'example-practical', 'example-maximum'];
 const WEBSITE_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'avif'];
 
-function buildSections({ language, base, ui, websitePlans, websiteServices, isWebsiteServiceIncluded, getWebsiteServiceKey }) {
-  if (!Array.isArray(websitePlans) || !Array.isArray(websiteServices)
+function buildSections({ language, base, ui, websitePlans, websiteServices, websiteExamples, isWebsiteServiceIncluded, getWebsiteServiceKey }) {
+  if (!Array.isArray(websitePlans) || !Array.isArray(websiteServices) || !Array.isArray(websiteExamples)
     || typeof isWebsiteServiceIncluded !== 'function' || typeof getWebsiteServiceKey !== 'function') {
     throw new TypeError('buildSections requires actual website plans, services and their inclusion/label helpers.');
   }
@@ -51,7 +51,7 @@ function buildSections({ language, base, ui, websitePlans, websiteServices, isWe
       intro: t('dismantling.intro'),
       cta_text: t('common.tryFree'),
       cta_target: '#trial-request',
-      image: '/imgs/auto-dismantling/dismantling-car-premium.png',
+      image: '/imgs/auto-dismantling/dismantling-car.svg',
       image_alt: '',
     },
     navigation: {
@@ -69,7 +69,7 @@ function buildSections({ language, base, ui, websitePlans, websiteServices, isWe
       eyebrow: t('dismantling.vehicle.label'),
       title: t('dismantling.vehicle.title'),
       description: t('dismantling.vehicle.description'),
-      image: '/imgs/auto-dismantling/vehicle-record-premium.png',
+      image: '/imgs/auto-dismantling/vehicle-record.svg',
       image_alt: '',
       characteristics: VEHICLE_FIELDS.map((field) => t(`dismantling.field.${field}`)),
       benefits: ['earnings', 'inventory'].map((benefit) => ({
@@ -93,7 +93,7 @@ function buildSections({ language, base, ui, websitePlans, websiteServices, isWe
       eyebrow: t('dismantling.parts.label'),
       title: t('dismantling.parts.title'),
       description: t('dismantling.parts.description'),
-      image: '/imgs/auto-dismantling/parts-catalog-premium.png',
+      image: '/imgs/auto-dismantling/parts-catalog.svg',
       image_alt: '',
       methods: REMOVAL_METHODS.map((method) => ({
         title: t(`dismantling.method.${method}.title`),
@@ -205,20 +205,15 @@ function buildSections({ language, base, ui, websitePlans, websiteServices, isWe
     gallery: {
       visible: true,
       section_title: t('websites.examplesTitle'),
-      items: websitePlans.map((plan) => {
-        const name = t(`websites.plan.${plan.id}`);
-        const imageName = `example-${plan.id}`;
-        const image = websiteImage(imageName);
-        if (!image) notes.push(`websites.gallery.items.${plan.id}: no existing ${imageName}.{png,jpg,jpeg,webp,avif} matched by the current glob. Export image="" preserves the present placeholder; upload/select a real example in CMS before replacing it.`);
-        return {
-          id: plan.id,
-          image,
-          title: name,
-          alt: t('websites.preview', { name }),
-          template: t(plan.id === 'free' ? 'websites.freeTemplate' : 'websites.paidTemplate'),
-          url: '',
-        };
-      }),
+      // The examples the page shows (WEBSITE_EXAMPLES); the price badge stays in code, the CMS has no field for it.
+      items: websiteExamples.map((example) => ({
+        id: example.id,
+        image: `/imgs/websites/examples/${example.id}.webp`,
+        title: example.name,
+        alt: t('websites.preview', { name: example.name }),
+        template: t('websites.paidTemplate'),
+        url: '',
+      })),
     },
     pricing: {
       visible: true,

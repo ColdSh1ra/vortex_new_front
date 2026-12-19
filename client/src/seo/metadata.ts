@@ -215,9 +215,11 @@ export function buildPageSeo(url: string, currentLanguage: Language, resource: B
   if(customSeo && seo.status===200 && !resource?.article) {
     seo.title=customSeo.title;
     seo.description=customSeo.description;
-    seo.image=customSeo.share_image ? absolute(customSeo.share_image) : '';
+    const image=customSeo.share_image ? absolute(customSeo.share_image) : '';
+    // The size is known only for the default image; another one is published without it.
+    if(image!==seo.image){ delete seo.imageWidth; delete seo.imageHeight; }
+    seo.image=image;
     seo.imageAlt=customSeo.share_image_alt;
-    delete seo.imageWidth; delete seo.imageHeight;
     if(customSeo.indexing!=='index')seo.robots='noindex,follow';
   }
   if(!isCmsTargetVisible(content,pathname)) {

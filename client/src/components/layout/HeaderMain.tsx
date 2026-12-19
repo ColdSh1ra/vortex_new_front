@@ -56,7 +56,9 @@ function HeaderMain() {
     ]},
     ...menuLinks.slice(1).map(link=>({id:link.path,label:link.name,target:link.path})),
   ];
-  const headerMenu = visibleCmsMenu(content, layout ? (layout.header_menu ?? layout.menu) : defaultMenu);
+  // Pages with their own price list (car service, websites) point "Pricing" at it, also in the CMS menu.
+  const headerMenu = visibleCmsMenu(content, layout ? (layout.header_menu ?? layout.menu) : defaultMenu)
+    .map(item => item.target === '/#pricing' ? { ...item, target: pricingPath } : item);
   const logo = layout ? layout.header_logo : '/imgs/vortex-logo-115.svg';
   const logoAlt = layout ? layout.header_logo_alt : 'Vortex';
   const ctaText = layout ? layout.buttons.try_free_text : t('common.tryFree');

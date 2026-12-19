@@ -17,7 +17,9 @@ export default function IntegrationPage() {
   const cms = content?.integration_pages;
   const copy = cms ?? getIntegrationCopy(language);
   const cmsPage = cms?.pages[slug ?? ''];
-  const integration = cms ? cms.visible && cmsPage?.visible ? {slug: cmsPage.slug, imageSrc: cmsPage.logo, images: [] as string[], sectionImageIndexes: [] as (number|null)[]} : undefined : API_INTEGRATIONS.find((item) => item.slug === slug);
+  // The page's layout (paired sections, step screenshots) comes from the built-in definition; the CMS edits its texts and images.
+  const definition = API_INTEGRATIONS.find((item) => item.slug === slug);
+  const integration = cms ? cms.visible && cmsPage?.visible ? {slug: cmsPage.slug, imageSrc: cmsPage.logo, images: definition?.images ?? [], sectionImageIndexes: [] as (number|null)[]} : undefined : definition;
   const page = cms ? cmsPage : integration ? copy.pages[integration.slug] : undefined;
   const cards = content?.homepage.integrations_catalog_section.cards ?? [];
   const card = integration ? cards.find((item) => item.link_href === `/integrations/${integration.slug}`) : undefined;
@@ -32,10 +34,12 @@ export default function IntegrationPage() {
   }
 
   const sectionImageIndexes = page.sections.map((_, index) => integration.sectionImageIndexes ? integration.sectionImageIndexes[index] : index);
-  const definition = cms ? undefined : API_INTEGRATIONS.find((item) => item.slug === integration.slug);
-  const pairedSections = definition?.pairedSections;
+  // Pairing is by position, so it only applies while both sections are there.
+  const pairedSections = definition?.pairedSections?.every((index) => page.sections[index]) ? definition.pairedSections : undefined;
   const stepImageIndexes = definition?.stepImageIndexes ?? [];
-  const steps = cms ? undefined : getIntegrationCopy(language).pages[integration.slug]?.steps;
+  // The CMS has no fields for the steps yet: until it does, they come from the built-in copy.
+  const steps = cmsPage?.steps ?? getIntegrationCopy(language).pages[integration.slug]?.steps;
+  const openScreenshot = cms?.openScreenshot ?? getIntegrationCopy(language).openScreenshot;
   const stepItems = steps ? steps.items.map((step, index) => {
     const image = integration.images[stepImageIndexes[index]];
     const size: { width?: number; height?: number } = image ? imageSize(image) : {};
@@ -162,9 +166,9 @@ export default function IntegrationPage() {
                 <span className="integration-step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}/</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
-                {step.image && <a className={`integration-step-image${step.wide ? ' is-wide' : ''}`} href={step.image} target="_blank" rel="noopener noreferrer" aria-label={`${getIntegrationCopy(language).openScreenshot}: ${step.title}`}>
+                {step.image && <a className={`integration-step-image${step.wide ? ' is-wide' : ''}`} href={step.image} target="_blank" rel="noopener noreferrer" aria-label={`${openScreenshot}: ${step.title}`}>
                   <img src={step.image} {...imageSize(step.image)} alt={step.title} loading="lazy" decoding="async" />
-                  <span className="integration-step-open" aria-hidden="true">{getIntegrationCopy(language).openScreenshot} ↗</span>
+                  <span className="integration-step-open" aria-hidden="true">{openScreenshot} ↗</span>
                 </a>}
               </li>
             ))}

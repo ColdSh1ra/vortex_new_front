@@ -212,6 +212,15 @@ export type CmsIntegrationPage = {
         label: string;
         href: string;
     }[];
+    /** Not in the CMS schema yet: while it is missing, the site shows the built-in steps. */
+    steps?: {
+        title: string;
+        lead: string;
+        items: {
+            title: string;
+            description: string;
+        }[];
+    };
 };
 export type CmsIntegrationPages = {
     visible: boolean;
@@ -223,6 +232,8 @@ export type CmsIntegrationPages = {
     linksTitle: string;
     back: string;
     relatedTitle: string;
+    /** Not in the CMS schema yet: while it is missing, the site uses the built-in label. */
+    openScreenshot?: string;
     pages: Record<string, CmsIntegrationPage>;
 };
 export type CmsPrivacyPolicy = {
