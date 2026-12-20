@@ -11,6 +11,11 @@
       "includeFiles": "{client/package.json,client/dist/**,client/dist/client/index.html,client/dist/client/.vite/**,client/dist/server/**,client/public/**,client/src/locales/**/*.json,server/data/vortex.json,shared/**}"
     }
   },
+  "images": {
+    "sizes": [64, 96, 128, 160, 256, 384, 512, 640, 828, 1080, 1280, 1600, 1920],
+    "formats": ["image/avif", "image/webp"],
+    "minimumCacheTTL": 2678400
+  },
   "rewrites": [
     { "source": "/(.*)", "destination": "/api/index" }
   ],

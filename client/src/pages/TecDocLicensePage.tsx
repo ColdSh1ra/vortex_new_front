@@ -4,7 +4,7 @@ import Link from '../components/default/LocalizedLink';
 import TrialRequestComponent from '../components/TrialRequestComponent';
 import { useI18n } from '../context/ContentContext';
 import type { CmsTecdoc } from '../types/cmsContent';
-import { imageSize } from '../utils/imageSize';
+import { responsiveImage } from '../utils/imageSize';
 import type { ReactNode } from 'react';
 
 type Section = CmsTecdoc['sections'][number];
@@ -55,7 +55,7 @@ function Target({ to, className, children }: { to: string; className: string; ch
 }
 
 function SectionImage({ src, alt }: { src: string; alt: string }) {
-  return src ? <div className="tecdoc-feature-image"><img src={src} alt={alt} {...imageSize(src)} loading="lazy" /></div> : null;
+  return src ? <div className="tecdoc-feature-image"><img src={src} alt={alt} {...responsiveImage(src, 'auto, (max-width: 768px) 100vw, 50vw')} loading="lazy" /></div> : null;
 }
 
 function SectionButton({ section }: { section: Section }) {
@@ -167,7 +167,7 @@ export default function TecDocLicensePage() {
           <div className="tecdoc-hero-details">
             {hero.details.map((detail, index) => <span key={index}>{detail}</span>)}
           </div>
-          {hero.image && <img src={hero.image} alt={hero.image_alt} {...imageSize(hero.image)} />}
+          {hero.image && <img src={hero.image} alt={hero.image_alt} {...responsiveImage(hero.image, '(max-width: 768px) 100vw, 50vw')} />}
         </section>
 
         {page.sections.map((section, index) => (

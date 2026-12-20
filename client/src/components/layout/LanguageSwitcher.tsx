@@ -68,7 +68,8 @@ function LanguageSwitcher() {
         className="language-switcher-trigger"
         type="button"
         ref={triggerRef}
-        aria-label={`${t('common.language')}: ${t(`language.${language}`)}`}
+        // The accessible name starts with the visible code (UA), as voice control users say what they see.
+        aria-label={`${language.toUpperCase()} — ${t('common.language')}: ${t(`language.${language}`)}`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls={isOpen ? menuId : undefined}

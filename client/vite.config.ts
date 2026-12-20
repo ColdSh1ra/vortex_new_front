@@ -1,8 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Vercel Image Optimization (/_vercel/image) exists only on Vercel deployments. Builds made there
+// set VERCEL=1; IMAGE_OPTIMIZATION=1 or 0 overrides it.
+const imageOptimization = (process.env.IMAGE_OPTIMIZATION ?? process.env.VERCEL) === '1';
+
 export default defineConfig({
   plugins: [react()],
+  define: {
+    __IMAGE_OPTIMIZATION__: JSON.stringify(imageOptimization),
+  },
   ssr: {
     // Bundle React and the router into dist/server so the Vercel function does not resolve them
     // from node_modules: react-router picks index.mjs or index.js by the "module-sync" condition,

@@ -1,426 +1,592 @@
 {
+  "/bgs/logo.svg": {
+    "width": 473,
+    "height": 623,
+    "v": "2d1b1a26"
+  },
+  "/bgs/logo2.svg": {
+    "width": 481,
+    "height": 477,
+    "v": "e0ae8d70"
+  },
+  "/bgs/vortex-sync-bg.svg": {
+    "width": 1000,
+    "height": 650,
+    "v": "35a4b3d2"
+  },
+  "/icons/double-chevron-right.svg": {
+    "width": 20,
+    "height": 20,
+    "v": "766fd74a"
+  },
+  "/icons/favicon.png": {
+    "width": 48,
+    "height": 48,
+    "v": "97911d62"
+  },
+  "/icons/paperclip.svg": {
+    "width": 24,
+    "height": 24,
+    "v": "3fc8964b"
+  },
+  "/icons/slider_scroll_right.svg": {
+    "width": 24,
+    "height": 24,
+    "v": "02c7786a"
+  },
   "/icons/sm_black/facebook.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "892dc3c3"
   },
   "/icons/sm_black/instagram.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "668aad47"
   },
   "/icons/sm_black/material-symbols_mail-rounded.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "2aabb1a6"
   },
   "/icons/sm_black/menu-05.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "5c49eed8"
   },
   "/icons/sm_black/minus.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "f5e42662"
   },
   "/icons/sm_black/phone.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "a72f2d45"
   },
   "/icons/sm_black/plus.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "0b405f9a"
   },
   "/icons/sm_black/telegram.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "64cc9753"
   },
   "/icons/sm_black/viber.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "79274d91"
   },
   "/icons/sm_black/whatsapp.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "fd30a99a"
   },
   "/icons/sm_black/x.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "b271acc8"
   },
   "/icons/sm_black/youtube.svg": {
     "width": 20,
-    "height": 20
+    "height": 20,
+    "v": "e25e1776"
   },
   "/imgs/3d_clay/3dicons-bag-dynamic-clay.png": {
     "width": 274,
-    "height": 274
+    "height": 274,
+    "v": "91149d55"
   },
   "/imgs/3d_clay/3dicons-computer-dynamic-clay.png": {
     "width": 258,
-    "height": 274
+    "height": 274,
+    "v": "5c8f25be"
   },
   "/imgs/3d_clay/3dicons-location-dynamic-clay.png": {
     "width": 274,
-    "height": 274
+    "height": 274,
+    "v": "476aa64c"
   },
   "/imgs/3d_clay/3dicons-tool-dynamic-clay.png": {
     "width": 274,
-    "height": 274
+    "height": 274,
+    "v": "ad114348"
   },
   "/imgs/3dicons_premium/3d-document-premium.png": {
     "width": 342,
-    "height": 301
+    "height": 301,
+    "v": "a852f239"
   },
   "/imgs/3dicons_premium/3d-fire.png": {
     "width": 205,
-    "height": 239
+    "height": 239,
+    "v": "f03e4336"
   },
   "/imgs/3dicons_premium/3d-gift-large.png": {
     "width": 171,
-    "height": 171
+    "height": 171,
+    "v": "5908de57"
   },
   "/imgs/3dicons_premium/3d-rocket-premium.png": {
     "width": 243,
-    "height": 260
+    "height": 260,
+    "v": "a6a77a59"
+  },
+  "/imgs/3dicons_premium/3d-shopping-bag-premium.svg": {
+    "width": 39,
+    "height": 39,
+    "v": "4c1fb3c5"
   },
   "/imgs/3dicons_premium/3dicons-boy-left-premium.png": {
     "width": 148,
-    "height": 148
+    "height": 148,
+    "v": "9b5688c5"
   },
   "/imgs/3dicons_premium/3dicons-boy-right-premium.png": {
     "width": 148,
-    "height": 148
+    "height": 148,
+    "v": "12123b35"
   },
   "/imgs/3dicons_premium/folder.png": {
     "width": 500,
-    "height": 500
+    "height": 500,
+    "v": "120b62f3"
   },
   "/imgs/3dicons_premium/gift.png": {
     "width": 500,
-    "height": 500
+    "height": 500,
+    "v": "33d57dfd"
   },
   "/imgs/3dicons_premium/like.png": {
     "width": 500,
-    "height": 500
+    "height": 500,
+    "v": "384c6dbf"
   },
   "/imgs/3dicons_premium/message.png": {
     "width": 500,
-    "height": 500
+    "height": 500,
+    "v": "edf54ee0"
   },
   "/imgs/3dicons_premium/monitor.png": {
     "width": 500,
-    "height": 500
+    "height": 500,
+    "v": "b10f0817"
   },
   "/imgs/3dicons_premium/wallet.png": {
     "width": 500,
-    "height": 500
+    "height": 500,
+    "v": "b0faf5d8"
   },
   "/imgs/api-integrations/banks-api-int-logo.svg": {
     "width": 137,
-    "height": 46
+    "height": 46,
+    "v": "5a7130af"
   },
   "/imgs/api-integrations/binotel-int-logo.svg": {
     "width": 187,
-    "height": 48
+    "height": 48,
+    "v": "3f180e39"
   },
   "/imgs/api-integrations/checkbox-int-logo.svg": {
     "width": 168,
-    "height": 46
+    "height": 46,
+    "v": "6c090264"
   },
   "/imgs/api-integrations/np-int-logo.svg": {
     "width": 139,
-    "height": 46
+    "height": 46,
+    "v": "8e5c22db"
   },
   "/imgs/api-integrations/screenshots/bankapi_history.png": {
     "width": 631,
-    "height": 875
+    "height": 875,
+    "v": "b1de2dd8"
   },
   "/imgs/api-integrations/screenshots/bankapi_screenshot-400h.png": {
     "width": 749,
-    "height": 400
+    "height": 400,
+    "v": "f45606b0"
   },
   "/imgs/api-integrations/screenshots/binotel_call.png": {
     "width": 1347,
-    "height": 550
+    "height": 550,
+    "v": "330a1a12"
   },
   "/imgs/api-integrations/screenshots/binotel_call_history.png": {
     "width": 901,
-    "height": 877
+    "height": 877,
+    "v": "ee5addcc"
   },
   "/imgs/api-integrations/screenshots/checkbox_screenshot_paydesk.png": {
     "width": 597,
-    "height": 749
+    "height": 749,
+    "v": "6583c0a0"
   },
   "/imgs/api-integrations/screenshots/checkbox_screenshot_shop.png": {
     "width": 542,
-    "height": 345
+    "height": 345,
+    "v": "76020ba8"
   },
   "/imgs/api-integrations/screenshots/novaposhta_screenshot_sender.png": {
     "width": 613,
-    "height": 647
+    "height": 647,
+    "v": "4782aa8a"
   },
   "/imgs/api-integrations/screenshots/np_step1.png": {
     "width": 514,
-    "height": 613
+    "height": 613,
+    "v": "3cbef65e"
   },
   "/imgs/api-integrations/screenshots/np_step_2.png": {
     "width": 512,
-    "height": 852
+    "height": 852,
+    "v": "f112add1"
   },
   "/imgs/api-integrations/screenshots/np_step_3.png": {
     "width": 513,
-    "height": 886
+    "height": 886,
+    "v": "47aa40c5"
   },
   "/imgs/api-integrations/screenshots/np_step_4.png": {
     "width": 512,
-    "height": 331
+    "height": 331,
+    "v": "8e998205"
   },
   "/imgs/api-integrations/screenshots/tecdoc-VIN.jpg": {
     "width": 1280,
-    "height": 781
+    "height": 781,
+    "v": "d3509726"
   },
   "/imgs/api-integrations/screenshots/tecdoc-parts-categories.png": {
     "width": 1432,
-    "height": 801
+    "height": 801,
+    "v": "40845132"
   },
   "/imgs/api-integrations/screenshots/tecdoc-parts.png": {
     "width": 1708,
-    "height": 891
+    "height": 891,
+    "v": "bf7953d3"
   },
   "/imgs/api-integrations/screenshots/tecdoc-screenshot-2.jpg": {
     "width": 1280,
-    "height": 425
+    "height": 425,
+    "v": "50117980"
   },
   "/imgs/api-integrations/screenshots/turbosms_screenshot_blured.jpg": {
     "width": 962,
-    "height": 712
+    "height": 712,
+    "v": "e8972ae4"
   },
   "/imgs/api-integrations/screenshots/turbosms_screenshot_send_message_blured.jpg": {
     "width": 1002,
-    "height": 490
+    "height": 490,
+    "v": "8b8f9828"
   },
   "/imgs/api-integrations/screenshots/vchasno-kasa-flow.svg": {
     "width": 920,
-    "height": 560
+    "height": 560,
+    "v": "b6fdce4c"
   },
   "/imgs/api-integrations/screenshots/vchasno-kasa-settings.svg": {
     "width": 920,
-    "height": 560
+    "height": 560,
+    "v": "c688ebdc"
   },
   "/imgs/api-integrations/tecdoc-int-logo.svg": {
     "width": 160,
-    "height": 46
+    "height": 46,
+    "v": "ed25087f"
   },
   "/imgs/api-integrations/turbosms-int-logo.svg": {
     "width": 187,
-    "height": 46
+    "height": 46,
+    "v": "27d354f1"
   },
   "/imgs/api-integrations/vchasno-kasa-logo.svg": {
     "width": 191,
-    "height": 40
+    "height": 40,
+    "v": "1209bd47"
   },
   "/imgs/auto-dismantling/dismantling-car-premium.png": {
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "v": "86ed2fab"
   },
   "/imgs/auto-dismantling/dismantling-car.svg": {
     "width": 684,
-    "height": 480
+    "height": 480,
+    "v": "8d58ae96"
   },
   "/imgs/auto-dismantling/parts-catalog-premium.png": {
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "v": "bf9dc2c9"
   },
   "/imgs/auto-dismantling/parts-catalog.svg": {
     "width": 480,
-    "height": 384
+    "height": 384,
+    "v": "ba897e2b"
   },
   "/imgs/auto-dismantling/vehicle-record-premium.png": {
     "width": 1199,
-    "height": 1312
+    "height": 1312,
+    "v": "e4b88481"
   },
   "/imgs/auto-dismantling/vehicle-record.svg": {
     "width": 420,
-    "height": 530
+    "height": 530,
+    "v": "05c562eb"
   },
   "/imgs/car-service/bookings.png": {
     "width": 705,
-    "height": 392
+    "height": 392,
+    "v": "2ca6c831"
   },
   "/imgs/car-service/calendar.png": {
     "width": 705,
-    "height": 334
+    "height": 334,
+    "v": "96d28ffd"
   },
   "/imgs/car-service/company.png": {
     "width": 705,
-    "height": 378
+    "height": 378,
+    "v": "3bb94c8a"
   },
   "/imgs/contacts/anton-vasyliev.webp": {
     "width": 280,
-    "height": 280
+    "height": 280,
+    "v": "b0dc8f43"
   },
   "/imgs/contacts/artem-kryvorutchenko.webp": {
     "width": 200,
-    "height": 200
+    "height": 200,
+    "v": "027f4c8b"
   },
   "/imgs/contacts/kristina-vasylyniak.webp": {
     "width": 100,
-    "height": 100
+    "height": 100,
+    "v": "a053f596"
   },
   "/imgs/contacts/oleksandr-vasyliev.webp": {
     "width": 100,
-    "height": 100
+    "height": 100,
+    "v": "ae90e830"
   },
   "/imgs/contacts/technical-support.webp": {
     "width": 280,
-    "height": 280
+    "height": 280,
+    "v": "644d4537"
   },
   "/imgs/contacts/volodymyr-markovych.webp": {
     "width": 100,
-    "height": 100
+    "height": 100,
+    "v": "819e60cb"
   },
   "/imgs/contacts/worker-1.svg": {
     "width": 256,
-    "height": 256
+    "height": 256,
+    "v": "588947a4"
   },
   "/imgs/contacts/worker-2.svg": {
     "width": 256,
-    "height": 256
+    "height": 256,
+    "v": "41fa8762"
   },
   "/imgs/contacts/worker-3.svg": {
     "width": 256,
-    "height": 256
+    "height": 256,
+    "v": "0058dbeb"
   },
   "/imgs/contacts/worker-4.svg": {
     "width": 256,
-    "height": 256
+    "height": 256,
+    "v": "c7cece88"
   },
   "/imgs/integrations/ASG (1).png": {
     "width": 233,
-    "height": 67
+    "height": 67,
+    "v": "33a7fc86"
   },
   "/imgs/integrations/ASG.png": {
     "width": 233,
-    "height": 67
+    "height": 67,
+    "v": "33a7fc86"
   },
   "/imgs/integrations/Elit.png": {
     "width": 117,
-    "height": 32
+    "height": 32,
+    "v": "9680e0c4"
   },
   "/imgs/integrations/autooriginal.png": {
     "width": 129,
-    "height": 83
+    "height": 83,
+    "v": "f2eb7d1d"
   },
   "/imgs/integrations/autotechnics_logo.png": {
     "width": 154,
-    "height": 100
+    "height": 100,
+    "v": "ccc8deb8"
   },
   "/imgs/integrations/bastion-logo.png": {
     "width": 77,
-    "height": 108
+    "height": 108,
+    "v": "cb83aff0"
   },
   "/imgs/integrations/bm-logo.png": {
     "width": 127,
-    "height": 124
+    "height": 124,
+    "v": "f94736d5"
   },
   "/imgs/integrations/forcars.png": {
     "width": 301,
-    "height": 106
+    "height": 106,
+    "v": "82334d3b"
   },
   "/imgs/integrations/ford_org_ua.png": {
     "width": 518,
-    "height": 196
+    "height": 196,
+    "v": "db3d4488"
   },
   "/imgs/integrations/intercars_logo.png": {
     "width": 256,
-    "height": 256
+    "height": 256,
+    "v": "2bd3117d"
   },
   "/imgs/integrations/omega-logo.jpg": {
     "width": 625,
-    "height": 384
+    "height": 384,
+    "v": "5dfe75ca"
   },
   "/imgs/integrations/partline-logo.png": {
     "width": 100,
-    "height": 100
+    "height": 100,
+    "v": "c5187c24"
+  },
+  "/imgs/integrations/s-line-logo.svg": {
+    "width": 31,
+    "height": 50,
+    "v": "2e3301c6"
   },
   "/imgs/integrations/technomir-logo.png": {
     "width": 180,
-    "height": 207
+    "height": 207,
+    "v": "ab9a85b4"
   },
   "/imgs/integrations/twin.png": {
     "width": 188,
-    "height": 82
+    "height": 82,
+    "v": "7228d6e0"
   },
   "/imgs/integrations/uniq_logo.png": {
     "width": 880,
-    "height": 492
+    "height": 492,
+    "v": "9b32bd06"
   },
   "/imgs/integrations/vladislav.png": {
     "width": 300,
-    "height": 61
+    "height": 61,
+    "v": "14326b4b"
   },
   "/imgs/laptop-screenshot.png": {
     "width": 528,
-    "height": 333
+    "height": 333,
+    "v": "851476ad"
   },
   "/imgs/logo-square.png": {
     "width": 96,
-    "height": 96
+    "height": 96,
+    "v": "01e9baa8"
+  },
+  "/imgs/noisy-yellow-bg-xl.svg": {
+    "width": 745,
+    "height": 385,
+    "v": "7844280b"
   },
   "/imgs/slider_images/slide_1.png": {
     "width": 1624,
-    "height": 907
+    "height": 907,
+    "v": "da4e38df"
   },
   "/imgs/slider_images/slide_2.png": {
     "width": 1627,
-    "height": 865
+    "height": 865,
+    "v": "cf30f74b"
   },
   "/imgs/slider_images/slide_3.png": {
     "width": 1626,
-    "height": 795
+    "height": 795,
+    "v": "7452f481"
+  },
+  "/imgs/sm-dark-blue-logo.svg": {
+    "width": 20,
+    "height": 20,
+    "v": "012f1d94"
   },
   "/imgs/tecdoc-button.png": {
     "width": 600,
-    "height": 169
+    "height": 169,
+    "v": "79f15e41"
   },
   "/imgs/tecdoc/tecdoc-parts.png": {
     "width": 701,
-    "height": 414
+    "height": 414,
+    "v": "b1a2268a"
   },
   "/imgs/tecdoc/tecdoc-screenshot.png": {
     "width": 760,
-    "height": 444
+    "height": 444,
+    "v": "a584a512"
   },
   "/imgs/vortex-logo-115.svg": {
     "width": 115,
-    "height": 30
+    "height": 30,
+    "v": "72ce1d17"
+  },
+  "/imgs/vortex_logo_large.svg": {
+    "width": 481,
+    "height": 477,
+    "v": "9760fbc3"
   },
   "/imgs/vx-screenshot-1.png": {
     "width": 1906,
-    "height": 906
+    "height": 906,
+    "v": "f2f7eb63"
   },
   "/imgs/vx-screenshot-2.png": {
     "width": 1625,
-    "height": 842
+    "height": 842,
+    "v": "e92780fc"
   },
   "/imgs/vx-screenshot-3.png": {
     "width": 1624,
-    "height": 840
+    "height": 840,
+    "v": "9e94e704"
   },
   "/imgs/websites/examples/interauto.webp": {
     "width": 1280,
-    "height": 2000
+    "height": 2000,
+    "v": "75c7b9e1"
   },
   "/imgs/websites/examples/optionauto.webp": {
     "width": 1280,
-    "height": 2000
+    "height": 2000,
+    "v": "6b6ce68c"
   },
   "/imgs/websites/examples/partsdim.webp": {
     "width": 1280,
-    "height": 2000
+    "height": 2000,
+    "v": "666049a9"
   },
   "/imgs/websites/examples/trueparts.webp": {
     "width": 1280,
-    "height": 2000
+    "height": 2000,
+    "v": "e3cb3380"
   },
   "/imgs/websites/site_2.png": {
     "width": 261,
-    "height": 432
+    "height": 432,
+    "v": "e7f176e8"
   }
 }

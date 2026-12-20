@@ -1,5 +1,5 @@
 import StickyHeading from '../default/StickyHeading';
-import { imageSize } from '../../utils/imageSize';
+import { responsiveImage } from '../../utils/imageSize';
 import { useInitialContent } from '../../context/ContentContext';
 import Link from '../default/LocalizedLink';
 
@@ -28,7 +28,7 @@ function IntegrationsCatalogComponent() {
                     className={`integration-catalog-logo${hasImage ? '' : ' is-placeholder'}`}
                     aria-hidden={!hasImage}
                   >
-                    {hasImage && <img src={card.image_src} {...imageSize(card.image_src)} alt={card.title} loading="lazy" decoding="async" />}
+                    {hasImage && <img src={card.image_src} {...responsiveImage(card.image_src, 'auto, 160px')} alt={card.title} loading="lazy" decoding="async" />}
                   </div>
 
                   <h3>{card.title}</h3>

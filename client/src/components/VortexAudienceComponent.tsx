@@ -1,3 +1,4 @@
+import { responsiveSources } from '../utils/imageSize';
 import StickyHeading from './default/StickyHeading';
 import ChevronCircle from './default/ChevronCircle';
 import {useInitialContent} from '../context/ContentContext';
@@ -24,7 +25,7 @@ function VortexAudienceComponent() {
                                 </div>
                                 <div className="audience-image-frame" aria-hidden="true">
                                     {card.image_src &&
-                                        <img src={card.image_src} alt="" width="256" height="256" loading="lazy"/>}
+                                        <img src={card.image_src} {...responsiveSources(card.image_src, 'auto, 190px')} alt="" width="256" height="256" loading="lazy"/>}
                                 </div>
                             </article>
                         ))}

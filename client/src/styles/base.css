@@ -142,6 +142,15 @@ p.paragraph {
   text-decoration: underline;
 }
 
+/* Text links in the header menu and the footer are 16px tall: extend the tap area to 24px (WCAG 2.5.8)
+   without moving anything. */
+.header .nav-list a.nav-link:not(.tcd-link),
+.footer .footer-menu-point,
+.footer .privacy-policy-link .nav-link {
+  margin-block: -4px;
+  padding-block: 4px;
+}
+
 .blue-container {
   background-color: var(--blue-color-3);
   border-radius: 20px;

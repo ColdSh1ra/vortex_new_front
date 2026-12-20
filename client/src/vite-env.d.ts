@@ -4,6 +4,9 @@ import type { PartialCatalog, Language } from './types/content';
 import type { BlogResource } from './blog/types';
 
 declare global {
+  /** True in builds made on Vercel: images get /_vercel/image srcsets (utils/imageSize). */
+  const __IMAGE_OPTIMIZATION__: boolean;
+
   interface Window {
     __VORTEX_PREVIEW__?: boolean;
     __VORTEX_CONTENT__?: PartialCatalog;

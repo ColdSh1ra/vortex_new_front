@@ -115,7 +115,8 @@
 }
 
 .trial-request-info strong{
-  color: var(--orange-bg-color);
+  /* Lighter than the brand orange: on #4a5974 it reaches 4.8:1 (WCAG AA), the brand orange 3.75:1. */
+  color: #ffcf70;
   display: block;
   font-size: 15px;
   margin-top: 10px;

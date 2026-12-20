@@ -1,3 +1,4 @@
+import { responsiveSources } from '../utils/imageSize';
 import StickyHeading from './default/StickyHeading';
 import { useState } from 'react';
 import { useInitialContent } from '../context/ContentContext';
@@ -43,7 +44,7 @@ function WhyVortexComponent() {
             >
               {content.cards.map((card, index) => (
                 <article className="why-vortex-card" key={`${card.title}-${index}`}>
-                  {card.image_src && <img className="why-vortex-mark" src={card.image_src} alt="" loading="lazy" draggable={false} />}
+                  {card.image_src && <img className="why-vortex-mark" src={card.image_src} {...responsiveSources(card.image_src, 'auto, 190px')} alt="" loading="lazy" draggable={false} />}
                   <span className="why-vortex-number">{index + 1}/</span>
                   <h3>{card.title}</h3>
                   <p>{card.description}</p>

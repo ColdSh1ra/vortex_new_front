@@ -1,5 +1,5 @@
 import ChevronCircle from '../components/default/ChevronCircle';
-import { imageSize } from '../utils/imageSize';
+import { imageSize, responsiveImage } from '../utils/imageSize';
 import type { CSSProperties } from 'react';
 import { useParams } from 'react-router-dom';
 import Link from '../components/default/LocalizedLink';
@@ -122,7 +122,7 @@ export default function IntegrationPage() {
                   >
                     {images.map(({ index: pairIndex, section: pairSection, image }) => (
                       <figure className="integration-detail-illustration" key={pairIndex}>
-                        <a href={image} target="_blank" rel="noopener noreferrer" aria-label={pairSection.title}><img src={image} {...imageSize(image!)} alt={pairSection.title} loading="lazy" decoding="async" /></a>
+                        <a href={image} target="_blank" rel="noopener noreferrer" aria-label={pairSection.title}><img src={image} {...responsiveImage(image!, 'auto, (max-width: 768px) 100vw, 50vw')} alt={pairSection.title} loading="lazy" decoding="async" /></a>
                       </figure>
                     ))}
                   </div>}
@@ -139,7 +139,7 @@ export default function IntegrationPage() {
                   {section.paragraphs.map((paragraph, paragraphIndex) => <p key={`${paragraph}-${paragraphIndex}`}>{paragraph}</p>)}
                   {section.items.length > 0 && <ul>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ul>}
                 </div>
-                {image && <figure className="integration-detail-illustration"><a href={image} target="_blank" rel="noopener noreferrer" aria-label={section.title}><img src={image} {...imageSize(image)} alt={cmsSection?.image_alt ?? section.title} loading="lazy" decoding="async" /></a></figure>}
+                {image && <figure className="integration-detail-illustration"><a href={image} target="_blank" rel="noopener noreferrer" aria-label={section.title}><img src={image} {...responsiveImage(image, 'auto, (max-width: 768px) 100vw, 50vw')} alt={cmsSection?.image_alt ?? section.title} loading="lazy" decoding="async" /></a></figure>}
               </section>
             );
           })}
@@ -149,7 +149,7 @@ export default function IntegrationPage() {
           {galleryImages.filter(image=>image.image).map((image) => (
             <figure className="integration-detail-illustration" key={image.id ?? image.image}>
               <a href={image.image} target="_blank" rel="noopener noreferrer" aria-label={page.title}>
-                <img src={image.image} {...imageSize(image.image)} alt={image.alt} loading="lazy" decoding="async" />
+                <img src={image.image} {...responsiveImage(image.image, 'auto, (max-width: 768px) 100vw, 50vw')} alt={image.alt} loading="lazy" decoding="async" />
               </a>
             </figure>
           ))}
@@ -167,7 +167,7 @@ export default function IntegrationPage() {
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
                 {step.image && <a className={`integration-step-image${step.wide ? ' is-wide' : ''}`} href={step.image} target="_blank" rel="noopener noreferrer" aria-label={`${openScreenshot}: ${step.title}`}>
-                  <img src={step.image} {...imageSize(step.image)} alt={step.title} loading="lazy" decoding="async" />
+                  <img src={step.image} {...responsiveImage(step.image, 'auto, (max-width: 768px) 100vw, 50vw')} alt={step.title} loading="lazy" decoding="async" />
                   <span className="integration-step-open" aria-hidden="true">{openScreenshot} ↗</span>
                 </a>}
               </li>

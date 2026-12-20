@@ -1,3 +1,4 @@
+import { responsiveSources } from '../utils/imageSize';
 import { useInitialContent } from '../context/ContentContext';
 import StickyHeading from './default/StickyHeading';
 
@@ -37,6 +38,7 @@ function AboutUs() {
                                 <div className={'display-flex align-content-center au-image-outer-wrapper'}>
                                     <div className="radial-bg-container" aria-hidden="true" />
                                     {block.about_us_image_path && <img src={block.about_us_image_path}
+                                         {...responsiveSources(block.about_us_image_path, 'auto, (max-width: 768px) 80px, 160px')}
                                          className={' image'}
                                          width="160"
                                          height="160"

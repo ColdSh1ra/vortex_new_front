@@ -11,7 +11,7 @@ import type { WebsitePackage } from '../data/websitePlans';
 import type { CmsWebsites } from '../types/cmsContent';
 import SliderControls from '../components/default/SliderControls';
 import { useScrollGallery } from '../utils/useScrollGallery';
-import { imageSize } from '../utils/imageSize';
+import { responsiveImage } from '../utils/imageSize';
 import { formatCmsPrice } from '../utils/cmsContent';
 
 /** The page as it was before the CMS took it over: the same shape the CMS fills in. */
@@ -95,7 +95,7 @@ function WebsiteDevelopmentPage() {
               {overview.website_image_src && <img
                 className="websites-overview-image"
                 src={overview.website_image_src}
-                {...imageSize(overview.website_image_src)}
+                {...responsiveImage(overview.website_image_src, 'auto, (max-width: 768px) 100vw, 50vw')}
                 alt={overview.website_image_alt ?? t('website.alt')}
                 decoding="async"
               />}
@@ -139,7 +139,7 @@ function WebsiteDevelopmentPage() {
             {gallery.items.filter((example) => example.image).map((example) => {
               const preview = (
                 <div className="websites-preview">
-                  <img src={example.image} alt={example.alt} {...imageSize(example.image)} loading="lazy" decoding="async" draggable={false} />
+                  <img src={example.image} alt={example.alt} {...responsiveImage(example.image, 'auto, (max-width: 768px) 100vw, 50vw')} loading="lazy" decoding="async" draggable={false} />
                 </div>
               );
               const examplePriceValue = examplePrice(example.id);

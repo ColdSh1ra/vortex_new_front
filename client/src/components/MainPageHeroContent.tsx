@@ -1,6 +1,6 @@
 import {useNavigate} from 'react-router-dom';
 import {localizedUrl} from '../seo/urls';
-import { imageSize } from '../utils/imageSize';
+import { responsiveImage } from '../utils/imageSize';
 import { useI18n } from '../context/ContentContext';
 import { useInitialContent } from '../context/ContentContext';
 import BlueContainerBlock from "../components/default/BlueContainerBlock";
@@ -28,7 +28,7 @@ function MainPageHeroContent() {
                         ? <img className={'absolute-container image vortex-logo'} src={customLogo} alt={hero?.image_alt ?? ''} draggable={false}/>
                         : (!hero || hero.image) && <AnimatedVortexLogo className={'absolute-container vortex-logo hero-vortex-logo'}/>}
                     <div className={'hero-page-shadow-container display-flex align-content-center absolute-container'}>
-                        {screenshots.map((image,index)=>image.image&&<img key={index} className={'hero-page-image screen-shot-'+(index+1)} src={image.image} alt={image.alt} {...imageSize(image.image)} decoding="async" fetchPriority={index===1?'high':'auto'} draggable={false}/>)}
+                        {screenshots.map((image,index)=>image.image&&<img key={index} className={'hero-page-image screen-shot-'+(index+1)} src={image.image} alt={image.alt} {...responsiveImage(image.image, '(max-width: 768px) 345px, 800px')} decoding="async" fetchPriority={index===1?'high':'auto'} draggable={false}/>)}
                     </div>
                     <BlueContainerBlock
                         ShowHeading={true}
