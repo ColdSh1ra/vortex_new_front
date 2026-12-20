@@ -1,5 +1,5 @@
 import { LANGUAGE_TAGS, useI18n } from '../../context/ContentContext';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const ONLOAD_CALLBACK = '__vortexRecaptchaLoaded';
 let recaptchaReady: Promise<void> | null = null;
@@ -39,9 +39,26 @@ function RecaptchaCheckbox({ siteKey, onTokenChange, resetSignal }: RecaptchaChe
   const widgetIdRef = useRef<number | null>(null);
   const callbackRef = useRef(onTokenChange);
   callbackRef.current = onTokenChange;
+  // Google's scripts (~370 KB, third-party cookies) load only when the form comes near the screen,
+  // not with every page.
+  const [nearScreen, setNearScreen] = useState(false);
 
   useEffect(() => {
-    if (!siteKey) {
+    const element = containerRef.current;
+    if (!siteKey || !element || nearScreen) return;
+    if (!('IntersectionObserver' in window)) {
+      setNearScreen(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setNearScreen(true);
+    }, { rootMargin: '600px 0px' });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [siteKey, nearScreen]);
+
+  useEffect(() => {
+    if (!siteKey || !nearScreen) {
       return;
     }
 
@@ -66,7 +83,7 @@ function RecaptchaCheckbox({ siteKey, onTokenChange, resetSignal }: RecaptchaChe
     return () => {
       active = false;
     };
-  }, [siteKey, language]);
+  }, [siteKey, language, nearScreen]);
 
   useEffect(() => {
     if (widgetIdRef.current !== null && window.grecaptcha) {

@@ -174,7 +174,7 @@ function PricingCalculatorComponent({ onSelectionChange }: PricingCalculatorComp
             </div>
 
             <aside className="pricing-calculator-summary">
-              <img src="/bgs/logo2.svg" alt="" aria-hidden="true" />
+              <img src="/bgs/logo2.svg" alt="" aria-hidden="true" loading="lazy" />
               <div>
                 <p><strong>{settings.currency}{totals.monthly}</strong> {t('pricing.monthly')}</p>
                 <output aria-live="polite">{settings.currency}{totals.oneTime} {t('pricing.oneTime')}</output>

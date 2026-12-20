@@ -1,3 +1,4 @@
+import { imageSize } from '../../utils/imageSize';
 import { useI18n } from '../../context/ContentContext';
 import type { CSSProperties } from 'react';
 import type { IntegrationNode } from './integrationData';
@@ -50,7 +51,7 @@ function IntegrationBranch({ integration, hubX, hubY }: IntegrationBranchProps) 
         className={`integration-node integration-node-${integration.size}`}
         style={nodeStyle}
       >
-        <img src={integration.imageSrc} alt={integration.name.startsWith('supplier.') ? t(integration.name) : integration.name} decoding="async" />
+        <img src={integration.imageSrc} {...imageSize(integration.imageSrc)} loading="lazy" decoding="async" alt={integration.name.startsWith('supplier.') ? t(integration.name) : integration.name} />
       </div>
     </>
   );

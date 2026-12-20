@@ -41,7 +41,7 @@ function previewError(res, status = 403) {
 }
 async function cmsPreview(req, res, next) {
   if (req.path === '/api/content/preview/end' && req.method === 'POST') return next();
-  if (/^\/(?:assets|imgs|icons|bgs)\//.test(req.path)) return next();
+  if (/^\/(?:assets|imgs|icons|bgs|fonts)\//.test(req.path)) return next();
   const url = new URL(req.originalUrl, 'http://localhost');
   if (url.searchParams.has('cms_preview')) {
     privacyHeaders(res);

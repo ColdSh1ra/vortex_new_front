@@ -1,4 +1,52 @@
 {
+  "/icons/sm_black/facebook.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/instagram.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/material-symbols_mail-rounded.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/menu-05.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/minus.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/phone.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/plus.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/telegram.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/viber.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/whatsapp.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/x.svg": {
+    "width": 20,
+    "height": 20
+  },
+  "/icons/sm_black/youtube.svg": {
+    "width": 20,
+    "height": 20
+  },
   "/imgs/3d_clay/3dicons-bag-dynamic-clay.png": {
     "width": 274,
     "height": 274
@@ -15,13 +63,29 @@
     "width": 274,
     "height": 274
   },
+  "/imgs/3dicons_premium/3d-document-premium.png": {
+    "width": 342,
+    "height": 301
+  },
   "/imgs/3dicons_premium/3d-fire.png": {
     "width": 205,
     "height": 239
   },
+  "/imgs/3dicons_premium/3d-gift-large.png": {
+    "width": 171,
+    "height": 171
+  },
   "/imgs/3dicons_premium/3d-rocket-premium.png": {
     "width": 243,
     "height": 260
+  },
+  "/imgs/3dicons_premium/3dicons-boy-left-premium.png": {
+    "width": 148,
+    "height": 148
+  },
+  "/imgs/3dicons_premium/3dicons-boy-right-premium.png": {
+    "width": 148,
+    "height": 148
   },
   "/imgs/3dicons_premium/folder.png": {
     "width": 500,
@@ -187,6 +251,30 @@
     "width": 705,
     "height": 378
   },
+  "/imgs/contacts/anton-vasyliev.webp": {
+    "width": 280,
+    "height": 280
+  },
+  "/imgs/contacts/artem-kryvorutchenko.webp": {
+    "width": 200,
+    "height": 200
+  },
+  "/imgs/contacts/kristina-vasylyniak.webp": {
+    "width": 100,
+    "height": 100
+  },
+  "/imgs/contacts/oleksandr-vasyliev.webp": {
+    "width": 100,
+    "height": 100
+  },
+  "/imgs/contacts/technical-support.webp": {
+    "width": 280,
+    "height": 280
+  },
+  "/imgs/contacts/volodymyr-markovych.webp": {
+    "width": 100,
+    "height": 100
+  },
   "/imgs/contacts/worker-1.svg": {
     "width": 256,
     "height": 256
@@ -203,6 +291,106 @@
     "width": 256,
     "height": 256
   },
+  "/imgs/integrations/ASG (1).png": {
+    "width": 233,
+    "height": 67
+  },
+  "/imgs/integrations/ASG.png": {
+    "width": 233,
+    "height": 67
+  },
+  "/imgs/integrations/Elit.png": {
+    "width": 117,
+    "height": 32
+  },
+  "/imgs/integrations/autooriginal.png": {
+    "width": 129,
+    "height": 83
+  },
+  "/imgs/integrations/autotechnics_logo.png": {
+    "width": 154,
+    "height": 100
+  },
+  "/imgs/integrations/bastion-logo.png": {
+    "width": 77,
+    "height": 108
+  },
+  "/imgs/integrations/bm-logo.png": {
+    "width": 127,
+    "height": 124
+  },
+  "/imgs/integrations/forcars.png": {
+    "width": 301,
+    "height": 106
+  },
+  "/imgs/integrations/ford_org_ua.png": {
+    "width": 518,
+    "height": 196
+  },
+  "/imgs/integrations/intercars_logo.png": {
+    "width": 256,
+    "height": 256
+  },
+  "/imgs/integrations/omega-logo.jpg": {
+    "width": 625,
+    "height": 384
+  },
+  "/imgs/integrations/partline-logo.png": {
+    "width": 100,
+    "height": 100
+  },
+  "/imgs/integrations/technomir-logo.png": {
+    "width": 180,
+    "height": 207
+  },
+  "/imgs/integrations/twin.png": {
+    "width": 188,
+    "height": 82
+  },
+  "/imgs/integrations/uniq_logo.png": {
+    "width": 880,
+    "height": 492
+  },
+  "/imgs/integrations/vladislav.png": {
+    "width": 300,
+    "height": 61
+  },
+  "/imgs/laptop-screenshot.png": {
+    "width": 528,
+    "height": 333
+  },
+  "/imgs/logo-square.png": {
+    "width": 96,
+    "height": 96
+  },
+  "/imgs/slider_images/slide_1.png": {
+    "width": 1624,
+    "height": 907
+  },
+  "/imgs/slider_images/slide_2.png": {
+    "width": 1627,
+    "height": 865
+  },
+  "/imgs/slider_images/slide_3.png": {
+    "width": 1626,
+    "height": 795
+  },
+  "/imgs/tecdoc-button.png": {
+    "width": 600,
+    "height": 169
+  },
+  "/imgs/tecdoc/tecdoc-parts.png": {
+    "width": 701,
+    "height": 414
+  },
+  "/imgs/tecdoc/tecdoc-screenshot.png": {
+    "width": 760,
+    "height": 444
+  },
+  "/imgs/vortex-logo-115.svg": {
+    "width": 115,
+    "height": 30
+  },
   "/imgs/vx-screenshot-1.png": {
     "width": 1906,
     "height": 906
@@ -215,41 +403,13 @@
     "width": 1624,
     "height": 840
   },
-  "/imgs/websites/site_2.png": {
-    "width": 261,
-    "height": 432
+  "/imgs/websites/examples/interauto.webp": {
+    "width": 1280,
+    "height": 2000
   },
-  "/imgs/contacts/kristina-vasylyniak.webp": {
-    "width": 100,
-    "height": 100
-  },
-  "/imgs/contacts/oleksandr-vasyliev.webp": {
-    "width": 100,
-    "height": 100
-  },
-  "/imgs/contacts/volodymyr-markovych.webp": {
-    "width": 100,
-    "height": 100
-  },
-  "/imgs/contacts/artem-kryvorutchenko.webp": {
-    "width": 200,
-    "height": 200
-  },
-  "/imgs/contacts/anton-vasyliev.webp": {
-    "width": 280,
-    "height": 280
-  },
-  "/imgs/contacts/technical-support.webp": {
-    "width": 280,
-    "height": 280
-  },
-  "/imgs/tecdoc/tecdoc-parts.png": {
-    "width": 701,
-    "height": 414
-  },
-  "/imgs/tecdoc/tecdoc-screenshot.png": {
-    "width": 760,
-    "height": 444
+  "/imgs/websites/examples/optionauto.webp": {
+    "width": 1280,
+    "height": 2000
   },
   "/imgs/websites/examples/partsdim.webp": {
     "width": 1280,
@@ -259,12 +419,8 @@
     "width": 1280,
     "height": 2000
   },
-  "/imgs/websites/examples/interauto.webp": {
-    "width": 1280,
-    "height": 2000
-  },
-  "/imgs/websites/examples/optionauto.webp": {
-    "width": 1280,
-    "height": 2000
+  "/imgs/websites/site_2.png": {
+    "width": 261,
+    "height": 432
   }
 }

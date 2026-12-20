@@ -67,7 +67,7 @@ app.use(discoveryRoutes);
 
 // A single deterministic address per language, independent of a visitor's cookies.
 app.use((req, res, next) => {
-  if (!['GET', 'HEAD'].includes(req.method) || req.path.startsWith('/assets/') || req.path.startsWith('/imgs/') || req.path.startsWith('/icons/') || req.path.startsWith('/bgs/')) return next();
+  if (!['GET', 'HEAD'].includes(req.method) || req.path.startsWith('/assets/') || req.path.startsWith('/imgs/') || req.path.startsWith('/icons/') || req.path.startsWith('/bgs/') || req.path.startsWith('/fonts/')) return next();
   const normalized = canonicalRequest(req.originalUrl);
   if (normalized !== req.originalUrl) return res.redirect(301, normalized);
   next();
@@ -77,7 +77,7 @@ app.use(express.static(clientDistPath, {
   index: false,
   redirect: false,
   setHeaders(res, filePath) {
-    if (filePath.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    if (filePath.includes(`${path.sep}assets${path.sep}`) || filePath.includes(`${path.sep}fonts${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     else res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
   },
 }));

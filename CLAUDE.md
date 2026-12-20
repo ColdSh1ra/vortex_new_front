@@ -92,6 +92,10 @@ Never commit `.env` files or print secret values.
 
 - Server is CommonJS; client is ESM/TypeScript. Server-facing user messages are in Ukrainian.
 - After UI changes run `npm run build` (it type-checks) and check mobile/laptop/wide widths.
+- Fonts are self-hosted (`client/public/fonts`, `@font-face` in `styles/fonts.css`): no Google Fonts
+  requests. reCAPTCHA's script loads only when the form nears the viewport (`RecaptchaCheckbox`).
+- Images below the first screen get `loading="lazy"`; local raster images get their natural size from
+  `utils/imageSize` (`data/imageDimensions.json`), so the layout does not shift while they load.
 - Vertical rhythm tokens (`client/src/styles/base.css`): `--section-gap` between neighbouring blocks
   that share a background, `--block-gap` between separate blocks inside one section. The home page
   applies `--section-gap` per section pair at the end of `main.css` (scoped to `.home-route`).

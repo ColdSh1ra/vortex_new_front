@@ -299,7 +299,7 @@ function HeaderMain() {
           <div className="mobile-social-links" aria-label={t('common.socials')}>
             {socials.filter(link=>link.url).map((link) => (
               <a key={link.name} href={link.url} aria-label={link.name} target="_blank" rel="noopener noreferrer">
-                <img src={link.imageSrc} alt="" />
+                <img src={link.imageSrc} alt="" loading="lazy" />
               </a>
             ))}
           </div>

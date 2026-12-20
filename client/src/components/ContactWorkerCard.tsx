@@ -65,7 +65,7 @@ function ContactWorkerCard({ worker }: { worker: ContactWorker }) {
             target={link.startsWith('https:') ? '_blank' : undefined}
             rel={link.startsWith('https:') ? 'noopener noreferrer' : undefined}
           >
-            <img src={messengerIcons[messenger]} alt="" aria-hidden="true" />
+            <img src={messengerIcons[messenger]} alt="" aria-hidden="true" loading="lazy" />
           </a>
         ))}
       </div>

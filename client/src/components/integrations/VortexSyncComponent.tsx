@@ -102,7 +102,7 @@ function VortexSyncComponent() {
         >
           {section?.image ? <img src={section.image} alt={section.image_alt} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"contain",padding:24}}/> : <>
           <div className="vortex-sync-client vortex-sync-client-left">
-            <img src="/imgs/3dicons_premium/3dicons-boy-right-premium.png" alt="" width="148" height="148" />
+            <img src="/imgs/3dicons_premium/3dicons-boy-right-premium.png" alt="" width="148" height="148" loading="lazy" decoding="async" />
             <span>{section ? section.client_label.replace('{number}','1') : t('sync.client', {number:1})}</span>
           </div>
 
@@ -140,7 +140,7 @@ function VortexSyncComponent() {
           </div>
 
           <div className="vortex-sync-client vortex-sync-client-right">
-            <img src="/imgs/3dicons_premium/3dicons-boy-left-premium.png" alt="" width="148" height="148" />
+            <img src="/imgs/3dicons_premium/3dicons-boy-left-premium.png" alt="" width="148" height="148" loading="lazy" decoding="async" />
             <span>{section ? section.client_label.replace('{number}','2') : t('sync.client', {number:2})}</span>
           </div></>}
         </div>

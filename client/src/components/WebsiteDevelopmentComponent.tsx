@@ -18,7 +18,7 @@ function WebsiteDevelopmentComponent() {
 
           <div className="website-development-gift-banner">
             <p>{content.gift_message}</p>
-            <img src="/imgs/3dicons_premium/3d-gift-large.png" alt="" aria-hidden="true" />
+            <img src="/imgs/3dicons_premium/3d-gift-large.png" {...imageSize('/imgs/3dicons_premium/3d-gift-large.png')} loading="lazy" decoding="async" alt="" aria-hidden="true" />
           </div>
 
           <div className="website-development-showcase">
@@ -44,7 +44,7 @@ function WebsiteDevelopmentComponent() {
                     <ul>
                       {group.items.map((item) => (
                         <li key={item}>
-                          <img src="/imgs/sm-dark-blue-logo.svg" alt="" aria-hidden="true" />
+                          <img src="/imgs/sm-dark-blue-logo.svg" alt="" aria-hidden="true" loading="lazy" />
                           <span>{item}</span>
                         </li>
                       ))}

@@ -45,7 +45,7 @@ function CarServiceOverviewComponent() {
                 <ul className="car-service-features">
                   {content.car_service_features.map((feature, index) => (
                     <li key={`${feature}-${index}`}>
-                      <img src="/imgs/sm-dark-blue-logo.svg" alt="" aria-hidden="true" />
+                      <img src="/imgs/sm-dark-blue-logo.svg" alt="" aria-hidden="true" loading="lazy" />
                       <span>{feature}</span>
                     </li>
                   ))}

@@ -1,3 +1,4 @@
+import { imageSize } from '../utils/imageSize';
 import StickyHeading from './default/StickyHeading';
 import { useI18n } from '../context/ContentContext';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -124,6 +125,11 @@ function HeroPageSliderSection() {
                                     <img
                                         className={'image slider-image'}
                                         src={slidePath}
+                                        {...imageSize(slidePath)}
+                                        // The section is below the first screen. Later slides sit outside the clipped
+                                        // track, where lazy loading would wait until they slide in: low priority instead.
+                                        {...(index === 0 ? { loading: 'lazy' as const } : { fetchPriority: 'low' as const })}
+                                        decoding="async"
                                         alt={t('common.slide', { number: index + 1 })}
                                         draggable={false} />
                                 </div>

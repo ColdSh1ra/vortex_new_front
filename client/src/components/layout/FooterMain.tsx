@@ -1,3 +1,4 @@
+import { imageSize } from '../../utils/imageSize';
 import {isCmsTargetVisible,visibleCmsMenu} from '../../utils/cmsContent';
 import { useI18n } from '../../context/ContentContext';
 import Link from '../default/LocalizedLink';
@@ -33,7 +34,7 @@ function FooterMain() {
 
                 <div className="footer-logo-container">
                     <Link to={'/'}>
-                        {(layout ? layout.footer_logo : true) && <img src={layout ? layout.footer_logo : "/imgs/vortex-logo-115.svg"} alt={layout ? layout.footer_logo_alt : "Vortex"} />}
+                        {(layout ? layout.footer_logo : true) && <img loading="lazy" {...imageSize(layout ? layout.footer_logo : "/imgs/vortex-logo-115.svg")} src={layout ? layout.footer_logo : "/imgs/vortex-logo-115.svg"} alt={layout ? layout.footer_logo_alt : "Vortex"} />}
                     </Link>
                 </div>
                 <div className={'footer-menu-points display-flex flex-column gap-40'}>

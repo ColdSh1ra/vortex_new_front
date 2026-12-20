@@ -1,3 +1,4 @@
+import { imageSize } from '../../utils/imageSize';
 import StickyHeading from '../default/StickyHeading';
 import { useI18n } from '../../context/ContentContext';
 import { useEffect, useState } from 'react';
@@ -56,7 +57,7 @@ function IntegrationsNetworkComponent() {
           }}
         >
           <span aria-hidden="true" />
-          <img src="/imgs/logo-square.png" alt="Vortex" />
+          <img src="/imgs/logo-square.png" {...imageSize('/imgs/logo-square.png')} loading="lazy" decoding="async" alt="Vortex" />
         </div></>}
       </div>
     </section>
