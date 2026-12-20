@@ -4,6 +4,7 @@
   "installCommand": "npm ci && npm ci --prefix server && npm ci --prefix client",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist-vercel",
+  "regions": ["fra1"],
   "functions": {
     "api/index.js": {
       "maxDuration": 30,
@@ -24,7 +25,7 @@
     },
     {
       "source": "/(imgs|icons|bgs)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     },
     {
       "source": "/assets/(.*)",

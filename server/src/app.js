@@ -20,6 +20,14 @@ const { canonicalRequest, languageFromSearch, languageCodes } = require('./seo/s
 const discoveryRoutes = require('./routes/discoveryRoutes');
 const { gzipSync, brotliCompressSync, constants } = require('node:zlib');
 
+// The built template only changes with a new build: read it once in production.
+let templatePromise;
+function readTemplate() {
+  if (process.env.NODE_ENV !== 'production') return fs.readFile(path.join(clientDistPath, 'index.html'), 'utf8');
+  templatePromise ??= fs.readFile(path.join(clientDistPath, 'index.html'), 'utf8').catch((error) => { templatePromise = undefined; throw error; });
+  return templatePromise;
+}
+
 if (TRUST_PROXY) app.set('trust proxy', /^\d+$/.test(TRUST_PROXY) ? Number(TRUST_PROXY) : TRUST_PROXY);
 app.disable('x-powered-by');
 app.disable('etag'); // CMS revisions are explicit; private preview responses must not acquire automatic ETags.
@@ -70,7 +78,7 @@ app.use(express.static(clientDistPath, {
   redirect: false,
   setHeaders(res, filePath) {
     if (filePath.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    else res.setHeader('Cache-Control', 'public, max-age=3600');
+    else res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
   },
 }));
 
@@ -80,7 +88,7 @@ app.use(async (req, res, next) => {
   }
 
   try {
-    const template = await fs.readFile(path.join(clientDistPath, 'index.html'), 'utf8');
+    const template = await readTemplate();
     const snapshot = await contentService.snapshot({ previewToken: req.cmsPreview?.token });
     const content = snapshot.content;
     // Literal specifier so Vercel's file tracer bundles the SSR build and its node_modules.
@@ -109,9 +117,12 @@ app.use(async (req, res, next) => {
         if (redirect) return res.redirect(301, localizedUrl(`/blog/${redirect.to}`, language).replace(/^https?:\/\/[^/]+/, ''));
       } catch { initialBlog = { key: initialBlog.key, status: 'error', mode: 'live' }; }
     }
-    const { appHtml, headHtml: originalHead, statusCode, robots } = render(req.originalUrl, content, language, initialBlog, !!req.cmsPreview);
+    // The page carries only its own language (~100 KB instead of ~500 KB for all five); the client
+    // fetches another one when the visitor switches. Rendering uses the same subset, so hydration matches.
+    const pageContent = { [language]: content[language] };
+    const { appHtml, headHtml: originalHead, statusCode, robots } = render(req.originalUrl, pageContent, language, initialBlog, !!req.cmsPreview);
     const headHtml = req.cmsPreview ? originalHead.replace(/<meta\b[^>]*name="robots"[^>]*>/g, '<meta name="robots" content="noindex,nofollow,noarchive">') : originalHead;
-    const serializedContent = JSON.stringify(content).replace(/</g, '\\u003c');
+    const serializedContent = JSON.stringify(pageContent).replace(/</g, '\\u003c');
     const resources = await routeResources(req.originalUrl, content, initialBlog, template);
     const html = template
       .replace('<html lang="uk">', `<html lang="${languageTag}">`)

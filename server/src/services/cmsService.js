@@ -1,5 +1,6 @@
 const contentModel = require('../models/contentModel');
 const sanitizeContent = require('../security/sanitizeContent');
+const deepFreeze = require('../utils/deepFreeze');
 
 const LANGUAGES = ['ua', 'cz', 'sk', 'en', 'pl'];
 const TOKEN = /^[a-f0-9]{48}$/i;
@@ -65,14 +66,29 @@ function createCmsService({ fetchImpl = (...args) => fetch(...args) } = {}) {
     if (!/application\/json/i.test(response.headers.get('content-type') || '')) throw new CmsError(503, 'CONTENT_INVALID_RESPONSE');
     try { return await response.json(); } catch { throw new CmsError(503, 'CONTENT_INVALID_RESPONSE'); }
   }
-  // Published content is the local vortex.json, which the CMS replaces through POST /api/content/upload.
+  // Sanitizing the whole catalog costs ~10 ms (300 ms the first time): done once per published version.
+  let sanitized = null; // { version, content: Promise }
+  // Published content is what the CMS uploads through POST /api/content/upload (contentModel).
+  // `content` is shared by every request and frozen. `revision` is the MongoDB version id, when there is one.
   async function snapshot({ previewToken } = {}) {
     if (previewToken !== undefined) {
       const content = await sanitizeContent(validateCatalog(await jsonResponse(await request('content/preview', { token: previewToken }), true)));
       return { content, preview: true, source: 'cms', stale: false };
     }
-    return { content: await sanitizeContent(await contentModel.getContent()), source: 'local', preview: false, stale: false };
+    const published = await contentModel.getPublished();
+    if (sanitized?.version !== published.version) {
+      const content = sanitizeContent(published.catalog).then(deepFreeze);
+      sanitized = { version: published.version, content };
+      content.catch(() => { if (sanitized?.content === content) sanitized = null; });
+    }
+    return {
+      content: await sanitized.content,
+      source: 'local',
+      preview: false,
+      stale: false,
+      ...(published.source === 'mongo' ? { revision: published.version } : {}),
+    };
   }
-  return { snapshot, request, jsonResponse, clear: () => {} };
+  return { snapshot, request, jsonResponse, clear: () => { sanitized = null; } };
 }
 module.exports = { ...createCmsService(), createCmsService, configured, apiBaseUrl, CmsError, TOKEN, validateCatalog, safeTarget };

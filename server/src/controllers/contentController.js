@@ -8,7 +8,9 @@ async function getContent(req, res) {
     const snapshot = await cms.snapshot({ previewToken: req.cmsPreview?.token });
     if (snapshot.preview) privacyHeaders(res);
     else res.set('Cache-Control', 'no-cache');
-    res.status(200).json(snapshot.content);
+    // ?lang=en returns only { en: ... }: pages carry one language and fetch another when switching.
+    const language = typeof req.query.lang === 'string' && Object.hasOwn(snapshot.content, req.query.lang) ? req.query.lang : null;
+    res.status(200).json(language ? { [language]: snapshot.content[language] } : snapshot.content);
   } catch (error) {
     if (req.cmsPreview) privacyHeaders(res);
     if (error.status === 403) clearPreview(req, res);

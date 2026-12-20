@@ -1,12 +1,12 @@
 import { BrowserRouter } from 'react-router-dom';
 import AppRouter from './routes/AppRouter';
 import { ContentProvider } from './context/ContentContext';
-import type { ContentCatalog, Language } from './types/content';
+import type { PartialCatalog, Language } from './types/content';
 import { BlogProvider } from './blog/BlogContext';
 import type { BlogResource } from './blog/types';
 
 type AppProps = {
-  initialContent?: ContentCatalog | null;
+  initialContent?: PartialCatalog | null;
   initialLanguage?: Language;
   initialBlog?: BlogResource | null;
   initialPreview?: boolean;

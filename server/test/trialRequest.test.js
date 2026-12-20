@@ -173,17 +173,17 @@ test('calculator details reach the Telegram message', () => {
   assert.doesNotMatch(message, /Локація/);
 });
 
-test('phone limit counts one number across formats and expires', () => {
+test('phone limit counts one number across formats and expires', async () => {
   let time = 0;
-  const limiter = createPhoneLimiter({ windowMs: 1000, max: 3, now: () => time });
-  limiter.record('+380 67 123 45 67');
-  limiter.record('0671234567');
-  assert.equal(limiter.isLimited('80671234567'), false);
-  limiter.record('67 123 45 67');
-  assert.equal(limiter.isLimited('+380671234567'), true);
-  assert.equal(limiter.isLimited('+380501112233'), false);
+  const limiter = createPhoneLimiter({ windowMs: 1000, max: 3, now: () => time, connect: null });
+  await limiter.record('+380 67 123 45 67');
+  await limiter.record('0671234567');
+  assert.equal(await limiter.isLimited('80671234567'), false);
+  await limiter.record('67 123 45 67');
+  assert.equal(await limiter.isLimited('+380671234567'), true);
+  assert.equal(await limiter.isLimited('+380501112233'), false);
   time = 1000;
-  assert.equal(limiter.isLimited('+380671234567'), false);
+  assert.equal(await limiter.isLimited('+380671234567'), false);
 });
 
 test('Telegram message escapes CMS and visitor values so only our <b> tags are HTML', () => {

@@ -2,6 +2,7 @@ const { verifyRecaptcha } = require('../services/recaptchaService');
 const { sendTelegramNotification } = require('../services/telegramService');
 const { buildDirectorComment, directorLink, submitToDirector } = require('../services/directorService');
 const cms = require('../services/cmsService');
+const { createRateLimiter } = require('../services/rateLimiter');
 
 const ALLOWED_FIELDS = new Set([
   'requested_product',
@@ -190,33 +191,15 @@ function normalizeAndValidateTrialRequest(body) {
 }
 
 /**
- * In-memory limit of successful requests per phone number (last 9 digits, so
- * +380 67…, 067… and 67… count as one number).
+ * Limit of successful requests per phone number: 3 a day. Counts the last 9 digits, so
+ * +380 67…, 067… and 67… are one number. Shared by all function instances (see rateLimiter).
  */
-function createPhoneLimiter({ windowMs = 24 * 60 * 60 * 1000, max = 3, maxTracked = 10000, now = Date.now } = {}) {
-  const entries = new Map();
+function createPhoneLimiter({ windowMs = 24 * 60 * 60 * 1000, max = 3, ...options } = {}) {
+  const limiter = createRateLimiter({ name: 'phone', windowMs, max, ...options });
   const keyOf = (phone) => phone.replace(/\D/g, '').slice(-9);
-  const recent = (key, time) => (entries.get(key) || []).filter((timestamp) => time - timestamp < windowMs);
-
   return {
-    isLimited(phone) {
-      const key = keyOf(phone);
-      const time = now();
-      const list = recent(key, time);
-      if (list.length) entries.set(key, list);
-      else entries.delete(key);
-      return list.length >= max || (!entries.has(key) && entries.size >= maxTracked);
-    },
-    record(phone) {
-      const key = keyOf(phone);
-      const time = now();
-      if (!entries.has(key) && entries.size >= maxTracked) {
-        entries.forEach((timestamps, entryKey) => {
-          if (!timestamps.some((timestamp) => time - timestamp < windowMs)) entries.delete(entryKey);
-        });
-      }
-      entries.set(key, [...recent(key, time), time]);
-    },
+    isLimited: (phone) => limiter.isLimited(keyOf(phone)),
+    record: (phone) => limiter.record(keyOf(phone)),
   };
 }
 
@@ -320,7 +303,7 @@ async function submitTrialRequest(req, res) {
   }
 
   const data = validation.data;
-  if (phoneLimiter.isLimited(data.phone)) {
+  if (await phoneLimiter.isLimited(data.phone)) {
     return res.status(429).json({ message: 'Забагато заявок з цього номера. Спробуйте пізніше або зателефонуйте нам.' });
   }
 
@@ -372,7 +355,7 @@ async function submitTrialRequest(req, res) {
 
     // The request counts as delivered when at least one channel has it.
     if (director.ok || !telegramError) {
-      phoneLimiter.record(data.phone);
+      await phoneLimiter.record(data.phone);
       if (telegramError) {
         console.error('Telegram notification failed, request is saved in Director:', telegramError.code || telegramError.name);
       }

@@ -21,7 +21,15 @@ Express 5 on the server, rendered server-side (SSR). Five languages: ua (default
     `vortex.json` is the fallback while MongoDB is empty or unreachable. `content:seed` fills it.
     Contract for the CMS developer: `docs/cms-api/content-upload.md`. `CMS_API_BASE_URL` is now
     only used for editor previews (`?cms_preview=`).
+  - Content model returns `{ catalog, version }`; the catalog is shared and deep-frozen, and
+    `cmsService.snapshot()` sanitizes it once per version (never mutate snapshot content).
+    SSR embeds only the current language (`{ [lang]: ... }`); the client fetches another language
+    from `/api/content?lang=xx` when the visitor switches (`ContentContext`).
   - Site form (`POST /api/trial-request`) → reCAPTCHA → Telegram + Director (`directorService.js`).
+    IP (5 / 10 min) and phone (3 / day) limits live in MongoDB `rate_limits` with hashed keys when
+    `MONGODB_URI` is set (`services/rateLimiter.js`), in memory otherwise or while MongoDB fails.
+  - CMS preview sessions are an AES-GCM encrypted cookie (`middleware/cmsPreview.js`), not server
+    memory, so they work across Vercel instances. Keys come from `security/serverKey.js`.
 - `api/index.js` — Vercel serverless entry; just re-exports `server/src/app`.
 - `shared/` — `site.json` (origin, language codes, static paths) used by client and server.
 - `scripts/vercel-static.cjs` — copies the client build to `dist-vercel/` for Vercel's CDN.
@@ -75,6 +83,7 @@ Never commit `.env` files or print secret values.
 - Vercel's runtime cannot `require()` ES modules: `jsdom` is pinned to 26.1.0 (newer versions pull
   in the ESM-only `@exodus/bytes`). Check new server dependencies with `npm run vercel:check`.
 - Node 22 (`engines`). Serverless: filesystem is read-only and in-memory state is per instance.
+  The function runs in `fra1` (`regions` in `vercel.json`), next to the MongoDB cluster.
 - Env vars must be set in the Vercel project (server ones at runtime, `VITE_*` at build time).
   On Vercel set `TRUST_PROXY=1` rather than `loopback`, and add the production domain to
   `CLIENT_ORIGINS` and `RECAPTCHA_ALLOWED_HOSTNAMES`.

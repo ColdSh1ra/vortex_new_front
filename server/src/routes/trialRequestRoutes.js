@@ -1,13 +1,11 @@
 const express = require('express');
 const trialRequestController = require('../controllers/trialRequestController');
 const { CLIENT_ORIGINS } = require('../config/constants');
+const { createRateLimiter } = require('../services/rateLimiter');
 
 const router = express.Router();
-const requestsByIp = new Map();
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_REQUESTS = 5;
-const MAX_TRACKED_IPS = 10000;
-let handledRequestCount = 0;
+// 5 requests per IP address per 10 minutes, shared by all function instances (see rateLimiter).
+const ipLimiter = createRateLimiter({ name: 'ip', windowMs: 10 * 60 * 1000, max: 5 });
 
 function requireAllowedOrigin(req, res, next) {
   res.set('Cache-Control', 'no-store');
@@ -19,36 +17,13 @@ function requireAllowedOrigin(req, res, next) {
   return next();
 }
 
-function rateLimitTrialRequests(req, res, next) {
-  const now = Date.now();
-  const key = req.ip;
-  handledRequestCount += 1;
-
-  if (handledRequestCount % 100 === 0) {
-    requestsByIp.forEach((timestamps, ip) => {
-      if (!timestamps.some((timestamp) => now - timestamp < WINDOW_MS)) {
-        requestsByIp.delete(ip);
-      }
-    });
-  }
-
-  if (!requestsByIp.has(key) && requestsByIp.size >= MAX_TRACKED_IPS) {
-    return res.status(429).json({
-      message: 'Сервіс тимчасово перевантажений. Спробуйте ще раз пізніше.',
-    });
-  }
-
-  const recentRequests = (requestsByIp.get(key) || [])
-    .filter((timestamp) => now - timestamp < WINDOW_MS);
-
-  if (recentRequests.length >= MAX_REQUESTS) {
+async function rateLimitTrialRequests(req, res, next) {
+  if (await ipLimiter.isLimited(req.ip)) {
     return res.status(429).json({
       message: 'Забагато спроб. Спробуйте ще раз пізніше.',
     });
   }
-
-  recentRequests.push(now);
-  requestsByIp.set(key, recentRequests);
+  await ipLimiter.record(req.ip);
   return next();
 }
 

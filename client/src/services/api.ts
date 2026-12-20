@@ -1,4 +1,4 @@
-import type { ContentCatalog, Language } from '../types/content';
+import type { Language, PartialCatalog } from '../types/content';
 import type { WebsitePackage } from '../data/websitePlans';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
@@ -35,14 +35,15 @@ export type TrialRequestPayload = {
   company_site: string;
 };
 
-export async function getContent(): Promise<ContentCatalog> {
-  const response = await fetch(`${API_BASE_URL}/content`);
+/** The whole catalog, or with `language` only that language ({ [language]: content }). */
+export async function getContent(language?: Language): Promise<PartialCatalog> {
+  const response = await fetch(`${API_BASE_URL}/content${language ? `?lang=${language}` : ''}`);
 
   if (!response.ok) {
     throw new Error('Failed to fetch content from API');
   }
 
-  return response.json() as Promise<ContentCatalog>;
+  return response.json() as Promise<PartialCatalog>;
 }
 
 export async function submitTrialRequest(payload: TrialRequestPayload): Promise<void> {

@@ -111,10 +111,12 @@ async function sendTelegramNotification(requested_product, requestData) {
         signal: controller.signal,
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (!response.ok || !result.ok) {
-        const error = new Error(`Telegram delivery failed for ${tg_tag}`);
+        // Telegram's reason, e.g. "Forbidden: bot was blocked by the user" or "Bad Request: chat not found".
+        const reason = typeof result.description === 'string' ? ` (${result.description.slice(0, 120)})` : ` (HTTP ${response.status})`;
+        const error = new Error(`Telegram delivery failed for ${tg_tag}${reason}`);
         error.code = 'TELEGRAM_DELIVERY_FAILED';
         throw error;
       }

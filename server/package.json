@@ -21,12 +21,10 @@
   "type": "commonjs",
   "dependencies": {
     "@vercel/functions": "^4.0.1",
-    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "isomorphic-dompurify": "^3.19.0",
-    "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.10.0"
   },
   "devDependencies": {

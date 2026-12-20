@@ -1,12 +1,12 @@
 /// <reference types="vite/client" />
 
-import type { ContentCatalog, Language } from './types/content';
+import type { PartialCatalog, Language } from './types/content';
 import type { BlogResource } from './blog/types';
 
 declare global {
   interface Window {
     __VORTEX_PREVIEW__?: boolean;
-    __VORTEX_CONTENT__?: ContentCatalog;
+    __VORTEX_CONTENT__?: PartialCatalog;
     __VORTEX_LANGUAGE__?: Language;
     __VORTEX_BLOG__?: BlogResource | null;
     __vortexRecaptchaLoaded?: () => void;

@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import AppRouter from './routes/AppRouter';
 import { ContentProvider } from './context/ContentContext';
-import type { ContentCatalog, Language } from './types/content';
+import type { PartialCatalog, Language } from './types/content';
 import { BlogProvider } from './blog/BlogContext';
 import type { BlogResource } from './blog/types';
 import { loadBlogRoute } from './blog/loadBlogRoute';
@@ -11,7 +11,7 @@ import { buildPageSeo, renderSeoHead } from './seo/metadata';
 import { languageFromSearch } from './seo/urls';
 
 export { loadBlogRoute };
-export function render(url: string, initialContent: ContentCatalog, _language: Language = 'ua', initialBlog: BlogResource | null = null, preview = false) {
+export function render(url: string, initialContent: PartialCatalog, _language: Language = 'ua', initialBlog: BlogResource | null = null, preview = false) {
   const language = languageFromSearch(new URL(url, 'https://crm-vortex.com').search);
   const appHtml = renderToString(
     <React.StrictMode>

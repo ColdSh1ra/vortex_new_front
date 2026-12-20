@@ -227,3 +227,5 @@ export type CarServicePageContent = {
 export const LANGUAGES = ['ua', 'cz', 'sk', 'en', 'pl'] as const;
 export type Language = typeof LANGUAGES[number];
 export type ContentCatalog = Record<Language, VortexContent>;
+/** What a page carries: the SSR embeds only the current language; others are fetched on demand. */
+export type PartialCatalog = Partial<ContentCatalog>;

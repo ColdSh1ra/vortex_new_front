@@ -10,9 +10,12 @@
  *
  * Reads are served from memory. At most once per CHECK_INTERVAL_MS an instance asks MongoDB for the
  * published version id only, and loads the catalog when it changed. While MongoDB is unreachable,
- * the last catalog in memory is served; with nothing in memory, getContent() returns null and the
+ * the last catalog in memory is served; with nothing in memory, getPublished() returns null and the
  * caller falls back to the bundled vortex.json.
+ *
+ * The catalog in memory is shared by every request and deep-frozen: callers must not change it.
  */
+const deepFreeze = require('../utils/deepFreeze');
 const CHECK_INTERVAL_MS = 30_000;
 const TIMEOUT_MS = 2_000;
 const VERSION_LIMIT = 300;
@@ -35,7 +38,7 @@ function createMongoContentStore({ connect, now = () => Date.now(), checkInterva
       const head = await published.findOne({ _id: PUBLISHED_ID }, { projection: { version: 1 }, maxTimeMS: TIMEOUT_MS });
       if (head && head.version !== cache?.version) {
         const doc = await published.findOne({ _id: PUBLISHED_ID }, { maxTimeMS: TIMEOUT_MS });
-        if (doc) cache = { version: doc.version, catalog: JSON.parse(doc.data) };
+        if (doc) cache = { version: doc.version, catalog: deepFreeze(JSON.parse(doc.data)) };
       }
       if (failing) logger.info('Content store: MongoDB is reachable again.');
       failing = false;
@@ -48,13 +51,13 @@ function createMongoContentStore({ connect, now = () => Date.now(), checkInterva
     }
   }
 
-  /** The published catalog, or null when MongoDB has none (or was never reachable). */
-  async function getContent() {
+  /** { version, catalog } of the published content (frozen), or null when MongoDB has none or was never reachable. */
+  async function getPublished() {
     if (now() - checkedAt >= checkIntervalMs) {
       refreshing ??= refresh().finally(() => { refreshing = null; });
       await refreshing;
     }
-    return cache ? structuredClone(cache.catalog) : null;
+    return cache;
   }
 
   /** Stores an upload as a new version and makes it the published one. */
@@ -67,7 +70,7 @@ function createMongoContentStore({ connect, now = () => Date.now(), checkInterva
       { $set: { version, data, savedAt, bytes } },
       { upsert: true },
     );
-    cache = { version, catalog: structuredClone(catalog) };
+    cache = { version, catalog: deepFreeze(structuredClone(catalog)) };
     checkedAt = now();
     // History is a convenience: failing to trim it must not fail the upload.
     try {
@@ -79,7 +82,7 @@ function createMongoContentStore({ connect, now = () => Date.now(), checkInterva
     return { bytes };
   }
 
-  return { getContent, save, clear: () => { cache = null; checkedAt = -Infinity; } };
+  return { getPublished, save, clear: () => { cache = null; checkedAt = -Infinity; } };
 }
 
 let client;

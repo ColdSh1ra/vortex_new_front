@@ -3,7 +3,7 @@ import type { BlogResource } from '../blog/types';
 import { blogRoute } from '../blog/types';
 import { blogText } from '../blog/copy';
 import { blogUrl } from '../blog/urls';
-import type { ContentCatalog, Language, VortexContent } from '../types/content';
+import type { PartialCatalog, Language, VortexContent } from '../types/content';
 import { LANGUAGES } from '../types/content';
 import { getApiIntegration, getIntegrationCopy } from '../data/apiIntegrations';
 import { interfaceTranslations } from '../locales';
@@ -93,7 +93,7 @@ function buildGraph(seo: PageSeo, content: VortexContent | undefined, pageType: 
   seo.schemas = [{ '@context': 'https://schema.org', '@graph': graph }];
 }
 
-export function buildPageSeo(url: string, currentLanguage: Language, resource: BlogResource | null, catalog: ContentCatalog | null = null, preview = false): PageSeo {
+export function buildPageSeo(url: string, currentLanguage: Language, resource: BlogResource | null, catalog: PartialCatalog | null = null, preview = false): PageSeo {
   const parsed = new URL(url, SITE_URL);
   const pathname = parsed.pathname.replace(/\/+$/, '') || '/';
   const language = parsed.searchParams.has('lang') ? languageFromSearch(parsed.search) : currentLanguage;
