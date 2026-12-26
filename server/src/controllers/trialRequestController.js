@@ -347,7 +347,7 @@ async function submitTrialRequest(req, res) {
         ...notificationData,
         director_link: directorLink(director),
         // Configured but failed: staff must add the request to Director by hand.
-        director_failed: !director.ok && !director.skipped,
+        director_failed: !director.ok && !director.skipped ? director : false,
       });
     } catch (error) {
       telegramError = error;

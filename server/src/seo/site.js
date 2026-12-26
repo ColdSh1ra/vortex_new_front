@@ -13,9 +13,14 @@ function localizedUrl(path, language = 'ua') {
   return url.href;
 }
 
+// Addresses of the previous crm-vortex.com site that moved: kept so old links and search results land
+// on the matching page. Other old paths (/, /faq, /integrations/..., /privacy-policy) are unchanged.
+const MOVED_PATHS = { '/tecdoc': '/tecdoc-license', '/contacts': '/contact' };
+
 function canonicalRequest(requestUrl) {
   const url = new URL(requestUrl, site.origin);
   if (url.pathname !== '/') url.pathname = url.pathname.replace(/\/+$/, '');
+  url.pathname = MOVED_PATHS[url.pathname.toLowerCase()] ?? url.pathname;
   const knownPath = [...site.staticPaths, '/blog'].find(path => path.toLowerCase() === url.pathname.toLowerCase());
   if (knownPath) url.pathname = knownPath;
   const language = languageFromSearch(url.search);

@@ -14,6 +14,7 @@ const http = require('node:http');
 
 const telegramMessages = [];
 let directorCalls = 0;
+let directorReply = { status: 500, code: 'INTERNAL_ERROR' };
 const realFetch = global.fetch;
 global.fetch = async (input, init = {}) => {
   const url = String(input);
@@ -29,7 +30,7 @@ global.fetch = async (input, init = {}) => {
   }
   if (url.startsWith('https://director.invalid/')) {
     directorCalls += 1;
-    return Response.json({ code: 'INTERNAL_ERROR' }, { status: 500 });
+    return Response.json({ code: directorReply.code }, { status: directorReply.status });
   }
   if (url.startsWith('https://cms.invalid/')) throw new TypeError('fetch failed');
   throw new Error(`Unexpected request in test: ${url}`);
@@ -82,5 +83,33 @@ test('website package price comes from the local catalog while the CMS and Direc
     assert.match(message, /Розрахована сума: USD 300/);
     assert.doesNotMatch(message, /не перевірено/);
     assert.match(message, /Director недоступний/);
+  }
+});
+
+test('a rejected signature is reported as a rejection, not as an outage', async () => {
+  telegramMessages.length = 0;
+  directorReply = { status: 401, code: 'UNAUTHORIZED' };
+  try {
+    const result = await post({ ...base, phone: '+380 50 000 00 03', source_page: 'contact' });
+    assert.equal(result.status, 200);
+    assert.ok(telegramMessages.length > 0);
+    for (const message of telegramMessages) {
+      assert.match(message, /Director відхилив заявку \(HTTP 401: невірний секрет або підпис DIRECTOR_FORM_SECRET\)/);
+      assert.doesNotMatch(message, /недоступний/);
+    }
+  } finally {
+    directorReply = { status: 500, code: 'INTERNAL_ERROR' };
+  }
+});
+
+test('other refusals name the HTTP status and Director code', async () => {
+  telegramMessages.length = 0;
+  directorReply = { status: 422, code: 'VALIDATION_ERROR' };
+  try {
+    const result = await post({ ...base, phone: '+380 50 000 00 04', source_page: 'contact' });
+    assert.equal(result.status, 200);
+    for (const message of telegramMessages) assert.match(message, /Director не прийняв заявку \(HTTP 422, VALIDATION_ERROR\)/);
+  } finally {
+    directorReply = { status: 500, code: 'INTERNAL_ERROR' };
   }
 });

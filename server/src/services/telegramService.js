@@ -11,8 +11,22 @@ function escapeHtml(value) {
   return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// `failed` is the failed Director result ({ http_status, reason }); `true` means it was unreachable.
+function directorFailureLine(failed) {
+  const status = typeof failed === 'object' ? failed.http_status : undefined;
+  const manual = 'заявку не збережено в Director, внесіть її вручну.';
+  if (status === 401 || status === 403) {
+    return `⚠️ Director відхилив заявку (HTTP ${status}: невірний секрет або підпис DIRECTOR_FORM_SECRET): ${manual}`;
+  }
+  if (status >= 400 && status < 500) {
+    const code = typeof failed.reason === 'string' ? `, ${escapeHtml(failed.reason.slice(0, 60))}` : '';
+    return `⚠️ Director не прийняв заявку (HTTP ${status}${code}): ${manual}`;
+  }
+  return `⚠️ Director недоступний: ${manual}`;
+}
+
 function directorLines(link, failed = false) {
-  if (failed) return ['⚠️ Director недоступний: заявку не збережено в Director, внесіть її вручну.'];
+  if (failed) return [directorFailureLine(failed)];
   if (!link) return [];
   const label = { ticket: 'Тікет у Director', lead: 'Лід у Director', repeat: 'Повторна заявка, лід у Director' }[link.kind];
   return [`${label}: ${escapeHtml(link.url)}`];
