@@ -12,7 +12,7 @@ import en from '../locales/privacy/en.json';
 import pl from '../locales/privacy/pl.json';
 
 const copies: Record<Language, typeof ua> = { ua, cz, sk, en, pl };
-const updatedAt = '2026-11-16';
+const updatedAt = '2026-12-28';
 const policyHtml = sanitizeHtml;
 
 export default function PrivacyPolicyPage() {

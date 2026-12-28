@@ -11,6 +11,7 @@ import InputComponent from './default/InputComponent';
 import RecaptchaCheckbox from './default/RecaptchaCheckbox';
 import type { WebsitePackage } from '../data/websitePlans';
 import { getUtm } from '../utils/utm';
+import { trackEvent } from '../utils/analytics';
 
 type TrialRequestComponentProps = {
   totalSum: number;
@@ -134,6 +135,7 @@ function TrialRequestComponent({
         company_site: companySite,
       });
 
+      trackEvent('requestedDemo');
       setName('');
       setPhone('');
       setErrors({});

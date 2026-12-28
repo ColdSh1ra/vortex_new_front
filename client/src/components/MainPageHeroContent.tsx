@@ -1,3 +1,4 @@
+import { trackEvent } from '../utils/analytics';
 import {useNavigate} from 'react-router-dom';
 import {localizedUrl} from '../seo/urls';
 import { responsiveImage } from '../utils/imageSize';
@@ -15,7 +16,7 @@ function MainPageHeroContent() {
     const screenshots=hero ? hero.screenshots : [1,2,3].map(number=>({image:'/imgs/vx-screenshot-'+number+'.png',alt:''}));
     // The default background logo is the Vortex mark: draw it inline so its rings turn like the form's.
     const customLogo=hero?.image && hero.image!=='/bgs/logo2.svg' ? hero.image : '';
-    const follow=(target:string)=>{if(target.startsWith('#'))document.getElementById(target.slice(1))?.scrollIntoView({behavior:'smooth'});else if(/^(https:|mailto:|tel:)/.test(target))window.location.assign(target);else navigate(localizedUrl(target,language));};
+    const follow=(target:string)=>{if(target==='#trial-request')trackEvent('clickedOnDemo');if(target.startsWith('#'))document.getElementById(target.slice(1))?.scrollIntoView({behavior:'smooth'});else if(/^(https:|mailto:|tel:)/.test(target))window.location.assign(target);else navigate(localizedUrl(target,language));};
 
     const [titleAccent = '', ...titleLines] = content?.homepage.title.split('\n') ?? [];
 

@@ -5,8 +5,10 @@ import './styles/base.css';
 import { loadPageStyles } from './styles/loadPageStyles';
 import { languageFromSearch } from './seo/urls';
 import { captureUtm } from './utils/utm';
+import { startAnalytics } from './utils/analytics';
 
 captureUtm();
+startAnalytics();
 
 async function startApplication() {
   await loadPageStyles(window.location.pathname);

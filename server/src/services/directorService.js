@@ -117,6 +117,15 @@ function signDirectorRequest(secret, timestamp, nonce, body) {
   return crypto.createHmac('sha256', secret).update(`${timestamp}\n${nonce}\n${body}`).digest('hex');
 }
 
+/**
+ * Director's clock minus ours in seconds, from the HTTP Date header (whole seconds, and a proxy
+ * may have set it); null without a valid header.
+ */
+function clockSkewSeconds(response, nowMs) {
+  const serverMs = Date.parse(response.headers?.get('date') ?? '');
+  return Number.isNaN(serverMs) ? null : Math.round((serverMs - nowMs) / 1000);
+}
+
 function logOutcome(logger, result, phone) {
   const phoneTail = maskPhone(phone);
   if (result.ok) {
@@ -124,7 +133,9 @@ function logOutcome(logger, result, phone) {
   } else if (result.skipped) {
     logger.warn(`Director skipped (${result.reason}), phone=${phoneTail}`);
   } else if (CONFIGURATION_ERROR_STATUSES.has(result.http_status)) {
-    logger.error(`Director rejected the form request: http=${result.http_status} code=${result.reason}. Check the secret, server clock, IP allowlist or signing code. phone=${phoneTail}`);
+    const message = result.message ? ` message=${cleanText(result.message).slice(0, 300)}` : '';
+    const skew = result.clock_skew_s ?? 'unknown';
+    logger.error(`Director rejected the form request: http=${result.http_status} code=${result.reason}${message} clock_skew_s=${skew} (Director minus us). Check the secret, server clock, IP allowlist or signing code. phone=${phoneTail}`);
   } else {
     const message = result.message ? ` message=${cleanText(result.message).slice(0, 300)}` : '';
     logger.warn(`Director form failed: http=${result.http_status ?? '-'} code=${result.reason}${message} phone=${phoneTail}`);
@@ -183,6 +194,7 @@ async function sendSigned({ name, phone, comment }, { apiBase, secret, fetchImpl
     return { ok: false, reason: 'network' };
   }
 
+  const clockSkew = clockSkewSeconds(response, now());
   const json = await response.json().catch(() => null);
   const data = json?.data;
   if (response.ok && data && (data.status === 'created' || data.status === 'commented')) {
@@ -198,6 +210,7 @@ async function sendSigned({ name, phone, comment }, { apiBase, secret, fetchImpl
     ok: false,
     http_status: response.status,
     reason: typeof json?.code === 'string' ? json.code : `http_${response.status}`,
+    ...(clockSkew !== null ? { clock_skew_s: clockSkew } : {}),
     ...(typeof json?.message === 'string' ? { message: json.message } : {}),
   };
 }

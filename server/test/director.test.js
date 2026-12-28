@@ -180,3 +180,20 @@ test('staff links point to the new ticket or to the existing lead', () => {
   assert.equal(directorLink({ ok: false, reason: 'network' }), null);
   assert.equal(maskPhone('+380 67 123 45 67'), '***4567');
 });
+
+test('a rejected request logs how far the Director clock is from ours', async () => {
+  const now = Date.UTC(2026, 11, 28, 12, 0, 0);
+  const rejectedAt = async (date) => {
+    const logger = recordingLogger();
+    const result = await submitToDirector({ name: 'Іван', phone: '0671234567' }, {
+      apiBase: API, secret: SECRET, logger, now: () => now,
+      fetchImpl: async () => Response.json({ code: 'UNAUTHORIZED', message: 'Stale timestamp' }, { status: 401, headers: date ? { Date: date } : {} }),
+    });
+    return { result, line: logger.lines[0].message };
+  };
+  const late = await rejectedAt(new Date(now + 420_000).toUTCString());
+  assert.equal(late.result.clock_skew_s, 420);
+  assert.match(late.line, /code=UNAUTHORIZED message=Stale timestamp clock_skew_s=420 /);
+  assert.match((await rejectedAt(new Date(now).toUTCString())).line, /clock_skew_s=0 /);
+  for (const date of [null, 'garbage']) assert.match((await rejectedAt(date)).line, /clock_skew_s=unknown /);
+});

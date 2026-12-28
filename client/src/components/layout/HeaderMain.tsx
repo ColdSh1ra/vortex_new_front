@@ -1,3 +1,4 @@
+import { trackEvent } from '../../utils/analytics';
 import { useI18n } from '../../context/ContentContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import ServicesDropdown from './ServicesDropdown';
@@ -189,6 +190,7 @@ function HeaderMain() {
       else navigate(localizedUrl(ctaTarget, language));
       return;
     }
+    trackEvent('clickedOnDemo');
     const form = document.getElementById('trial-request');
     if (form) { form.scrollIntoView({ behavior: 'smooth' }); }
     else { navigate(localizedUrl('/contact#trial-request', language)); }
